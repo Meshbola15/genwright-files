@@ -4,10 +4,14 @@
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal Book","PP Neue Montreal Regular","PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+// The site's own text presets: size, spacing and line height at each breakpoint
+const T = { h1: [HEAD, -0.08, 0.9, 76, 76, 49, 39], h2: [HEAD, -0.08, 1, 64, 64, 41, 33], h3: [HEAD, -0.07, 1, 56, 56, 36, 29], h4: [HEAD, -0.06, 1, 34, 34, 26, 22], h5: [HEAD, -0.06, 0.9, 24, 20, 18, 18], h6: [HEAD, -0.03, 1.3, 18, 18, 14, 16], b3: [BOOK, -0.02, 1.3, 24, 24, 16, 18], b4: [BOOK, 0, 1.3, 18, 14, 14, 14] }
+const presets = (map) => [["", 3], ["@media(max-width:1439.98px)", 4], ["@media(max-width:1199.98px)", 5], ["@media(max-width:809.98px)", 6]].map(([q, n]) => { const r = Object.entries(map).map(([k, s]) => s + "{" + (q ? "" : `font-family:${T[k][0]};font-weight:400;letter-spacing:${T[k][1]}em;line-height:${T[k][2]};`) + `font-size:${T[k][n]}px}`).join(""); return q ? q + "{" + r + "}" : r }).join("")
 const still = () => RenderTarget.current() === RenderTarget.canvas || matchMedia("(prefers-reduced-motion: reduce)").matches
 const src = (f) => (!f ? "" : typeof f === "string" ? f : f.src || f.url || "")
 const at = (u, w) => (/framerusercontent\.com\/images\//.test(u) && !/\.(gif|svg)/.test(u) ? u.split("?")[0] + "?scale-down-to=" + w : u)
-const CSS = `.gww{--g:10px;--e:cubic-bezier(.22,1,.36,1);container-type:inline-size;font-family:${HEAD};color:#000}.gww *{box-sizing:border-box}
+const CSS = `${presets({ h4: ".gww .cap b,.gww .side", b4: ".gww .cap p" })}.gww{--g:10px;--e:cubic-bezier(.22,1,.36,1);container-type:inline-size;font-family:${HEAD};color:#000}.gww *{box-sizing:border-box}
 .gww .tabs{position:relative;display:flex;gap:4px;width:max-content;max-width:100%;padding:5px;margin:0 0 22px;border-radius:99px;background:#ECEBF3;overflow-x:auto;scrollbar-width:none}.gww .tabs::-webkit-scrollbar{display:none}
 .gww .tabs i{position:absolute;top:5px;bottom:5px;left:0;border-radius:99px;background:#000;transition:transform .55s var(--e),width .55s var(--e)}
 .gww .tabs button{position:relative;flex:none;height:44px;padding:0 20px;border:0;background:none;border-radius:99px;font:inherit;font-size:17px;letter-spacing:-.03em;color:#000;cursor:pointer;transition:color .3s}.gww .tabs button[aria-pressed=true]{color:#fff}
@@ -17,14 +21,14 @@ const CSS = `.gww{--g:10px;--e:cubic-bezier(.22,1,.36,1);container-type:inline-s
 .gww .p[data-on=true]{width:var(--a)}
 .gww .pic{position:absolute;top:0;left:50%;width:var(--a);height:var(--m);margin-left:calc(var(--a)/-2);overflow:hidden;clip-path:inset(0 0 54% 0);transition:clip-path .8s var(--e)}.gww .p[data-on=true] .pic{clip-path:inset(0)}
 .gww .pic>*{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;display:block;transform:translate3d(calc(var(--x,0)*-1.4%),calc(var(--y,0)*-1.4%),0) scale(1.1);transition:transform .9s var(--e),opacity .5s}.gww .p[data-on=true] .pic>*{transform:translate3d(calc(var(--x,0)*-1.4%),calc(var(--y,0)*-1.4%),0)}
-.gww .side{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-size:clamp(19px,2.1cqw,32px);line-height:1;letter-spacing:-.05em;transition:opacity .3s .25s}.gww .side small{display:none}.gww .p[data-on=true] .side{opacity:0;transition-delay:0s}
+.gww .side{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;transition:opacity .3s .25s}.gww .side small{display:none}.gww .p[data-on=true] .side{opacity:0;transition-delay:0s}
 .gww .cap{position:absolute;left:50%;bottom:0;width:var(--a);height:140px;margin-left:calc(var(--a)/-2);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:28px;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .5s var(--e)}.gww .p[data-on=true] .cap{opacity:1;transform:none;transition:opacity .45s .28s,transform .7s .28s var(--e)}
-.gww .cap b{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;font-weight:400;font-size:clamp(28px,3.2cqw,46px);line-height:1;letter-spacing:-.06em}.gww .cap p{margin:9px 0 0;max-width:33em;font-size:17px;line-height:1.3;letter-spacing:-.015em;opacity:.95;text-wrap:pretty}
+.gww .cap b{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;font-weight:400}.gww .cap p{margin:9px 0 0;max-width:33em;opacity:.95;text-wrap:pretty}
 .gww .go{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid currentColor;transition:background .3s,color .3s}.gww .p:hover .go{background:var(--i);color:var(--t)}
 .gww .cap small{padding:7px 12px;border:1px solid currentColor;border-radius:99px;font-size:14px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .gww .wall[data-wait=true] .p{clip-path:inset(100% 0 0 0 round 16px)}.gww .wall[data-wait=false][data-run=true] .p{animation:gwwUp .85s var(--e) both;animation-delay:calc(var(--k)*65ms)}@keyframes gwwUp{from{clip-path:inset(100% 0 0 0 round 16px);transform:translateY(40px)}to{clip-path:inset(0 0 0 0 round 16px);transform:none}}
 @container(max-width:700px){.gww .tabs{width:calc(100% + 20px);max-width:none;margin-right:-20px;border-radius:99px 0 0 99px}.gww .wall{--g:8px;--m:66cqw;flex-direction:column;height:auto}.gww .p,.gww .p[data-on=true]{width:100%}.gww .p{height:74px}.gww .p[data-on=true]{height:calc(66cqw + 158px)}.gww .pic{left:0;margin:0;width:100cqw;clip-path:inset(0 0 100% 0)}
-.gww .side{left:0;right:0;top:0;bottom:auto;height:74px;transform:none;writing-mode:horizontal-tb;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 18px;font-size:25px}.gww .side small{display:block;font-size:14px;letter-spacing:-.01em;opacity:.8}.gww .cap{left:0;margin:0;width:100cqw;height:158px;padding:0 18px;gap:16px}.gww .cap p{font-size:16px}.gww .cap small{padding:6px 10px;font-size:13px}.gww .go{width:48px;height:48px}}
+.gww .side{left:0;right:0;top:0;bottom:auto;height:74px;transform:none;writing-mode:horizontal-tb;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 18px}.gww .side small{display:block;font-size:14px;letter-spacing:-.01em;opacity:.8}.gww .cap{left:0;margin:0;width:100cqw;height:158px;padding:0 18px;gap:16px}.gww .cap small{padding:6px 10px;font-size:13px}.gww .go{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){.gww *{transition:none!important;animation:none!important}}`
 
 /**
