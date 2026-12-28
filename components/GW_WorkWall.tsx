@@ -77,7 +77,7 @@ export default function GW_WorkWall({ projects = [], first = "Best of", max = 7,
                 {show.map((p, i) => {
                     const pic = src(p.image)
                     return (
-                        <a key={p.name + i} className="p" href={p.link || undefined} data-on={i === on} style={{ "--t": p.tint || "#111", "--i": p.ink || "#fff", "--k": i }}
+                        <a key={p.name + i} className="p" href={p.link || undefined} {...(/^https?:/.test(p.link || "") ? { target: "_blank", rel: "noopener" } : {})} data-on={i === on} style={{ "--t": p.tint || "#111", "--i": p.ink || "#fff", "--k": i }}
                             aria-label={[p.name, p.kind, p.line].filter(Boolean).join(". ")} onPointerDown={() => { was.current = on }} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)} onPointerMove={lean} onFocus={() => setOn(i)}
                             onClick={(e) => { if (e.detail && was.current !== i) { e.preventDefault(); setOn(i); was.current = i } }}>
                             <span className="pic">
