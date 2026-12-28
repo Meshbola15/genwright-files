@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* GenWright Studio - Process
-   One small website that grows through five steps: questions, plan, design, build, live. Stage: the picture stays while the steps scroll past. Stack: big colour cards that pile up. Width Fill, height Auto. */
+   One small website that grows through five steps: questions, plan, design, build, live. Stage: the picture stays while the steps scroll past. Stack: big colour cards that pile up. Row: all five side by side, still, on one screen. Width Fill, height Auto. */
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
@@ -55,7 +55,7 @@ function Art({ step, from }) {
         </div>
     )
 }
-const CSS = `${presets({ h1: ".gwp .big", h2: ".gwp .ti", h5: ".gwp .le", b4: ".gwp .tx" })}
+const CSS = `${presets({ h1: ".gwp .big", h2: ".gwp .ti", h4: ".gwp .hd", h5: ".gwp .le", b4: ".gwp .tx" })}
 .gwp{position:relative;color:#000}.gwp *{box-sizing:border-box}.gwp h3,.gwp p{margin:0}
 .gwp .art{position:relative;width:100%;aspect-ratio:10/7;border-radius:14px;overflow:hidden;container-type:inline-size;background:#ECEBF3 radial-gradient(rgba(0,0,248,.2) 1px,transparent 1.4px) 50% 50%/22px 22px}
 .gwp .bk{position:absolute;border-radius:1.4cqw;font-family:${HEAD};font-size:3.1cqw;line-height:1.05;letter-spacing:-.04em;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 1.6cqw;transition:left .9s cubic-bezier(.65,0,.15,1),top .9s cubic-bezier(.65,0,.15,1),width .9s cubic-bezier(.65,0,.15,1),height .9s cubic-bezier(.65,0,.15,1),transform .9s cubic-bezier(.3,1.3,.4,1),opacity .4s,background-color .5s .3s,color .3s,border-color .4s;transition-delay:calc(var(--i)*24ms);border:0 solid transparent}
@@ -68,6 +68,9 @@ const CSS = `${presets({ h1: ".gwp .big", h2: ".gwp .ti", h5: ".gwp .le", b4: ".
 .gwp.stage{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:start}.gwp .hold{position:sticky;top:max(100px,calc(50vh - 270px))}.gwp .bar{display:flex;gap:6px;margin-top:18px}.gwp .bar i{flex:1;height:3px;border-radius:3px;background:rgba(0,0,0,.14);overflow:hidden}.gwp .bar i::after{content:"";display:block;height:100%;background:#0000F8;transform:scaleX(0);transform-origin:0 0;transition:transform .7s cubic-bezier(.65,0,.2,1)}.gwp .bar i[data-on=true]::after{transform:none}
 .gwp .st{min-height:78vh;display:flex;flex-direction:column;justify-content:center;transition:opacity .5s}.gwp .st:first-child{min-height:540px}.gwp .st:last-child{min-height:540px}.gwp .st[data-on=false]{opacity:.22}.gwp .st .le{margin-top:26px}.gwp .st .tx{margin-top:12px;max-width:28em;color:rgba(0,0,0,.62)}.gwp .st .art{display:none}
 .gwp .cd{position:sticky;top:calc(92px + var(--n)*14px);margin-bottom:24px;border-radius:18px;background:var(--t);color:var(--k);display:grid;grid-template-columns:1fr 1.12fr;gap:50px;padding:34px 34px 34px 40px;min-height:min(600px,76vh);transform-origin:50% 0;transform:scale(calc(1 - var(--q,0)*.05));overflow:hidden}.gwp .cd>div:first-child{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:6px 0 4px}.gwp .cd .art{align-self:center;background-color:#FAFAFF}.gwp .cd .win{background-color:#fff}.gwp .cd .tx{margin-top:12px;max-width:30em;opacity:.8}.gwp .big{overflow-wrap:anywhere}
+.gwp.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:20px}.gwp.row .rs{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;border-top:1px solid rgba(0,0,0,.2);padding-top:20px}.gwp.row .rs>div:last-child{display:contents}.gwp.row .tip{display:none}.gwp.row .art{border-radius:10px;background-size:14px 14px}.gwp.row .bk>span{display:none}.gwp.row .bk{transition-duration:1.1s}.gwp.row .hd{margin-top:24px}.gwp.row .le{margin-top:12px;line-height:1.15}.gwp.row .tx{margin-top:10px;color:rgba(0,0,0,.62);text-wrap:pretty}
+@media(max-width:1199.98px){.gwp.row{display:block}.gwp.row .rs{display:grid;grid-template-rows:auto;grid-row:auto;grid-template-columns:200px minmax(0,1fr);gap:0 30px;padding:22px 0;align-items:center}.gwp.row .rs>div:last-child{display:block}.gwp.row .hd{margin-top:0}.gwp.row .le{margin-top:10px}}
+@media(max-width:809.98px){.gwp.row .rs{grid-template-columns:104px minmax(0,1fr);gap:0 18px;padding:18px 0;align-items:start}}
 @media(max-width:1199.98px){.gwp.stage{gap:44px}.gwp .hold{top:calc(50vh - 180px)}.gwp .st:first-child,.gwp .st:last-child{min-height:440px}.gwp .cd{gap:30px;padding:26px;min-height:440px}}
 @media(max-width:809.98px){.gwp.stage{display:block}.gwp .hold{display:none}.gwp .st,.gwp .st:first-child,.gwp .st:last-child{min-height:0;display:block;padding-bottom:58px}.gwp .st:last-child{padding-bottom:0}.gwp .st[data-on=false]{opacity:1}.gwp .st .art{display:block;margin-bottom:22px}.gwp .st .le{margin-top:14px}.gwp .bk{font-size:3.5cqw}.gwp .sm{font-size:2.6cqw}.gwp .tip{font-size:3cqw}
 .gwp .cd{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:24px;padding:14px 14px 24px;min-height:500px;top:calc(76px + var(--n)*10px)}.gwp .cd>div:first-child{padding:0 6px;gap:18px}}
@@ -80,7 +83,7 @@ const CSS = `${presets({ h1: ".gwp .big", h2: ".gwp .ti", h5: ".gwp .le", b4: ".
 export default function GW_Process({ layout = "stage", steps = STEPS, style }) {
     const root = React.useRef(null), [now, setNow] = React.useState(0), list = (steps && steps.length ? steps : STEPS).slice(0, 5)
     React.useEffect(() => {
-        const el = root.current; if (!el || onCanvas()) return
+        const el = root.current; if (!el || onCanvas() || layout === "row") return
         let raf = 0
         const read = () => {
             raf = 0; const mid = innerHeight * 0.5
@@ -90,6 +93,8 @@ export default function GW_Process({ layout = "stage", steps = STEPS, style }) {
         const on = () => { if (!raf) raf = requestAnimationFrame(read) }
         read(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); return () => { cancelAnimationFrame(raf); removeEventListener("scroll", on); removeEventListener("resize", on) }
     }, [layout, list.length])
+    if (layout === "row")
+        return <div className="gwp row" ref={root} style={{ ...style, width: "100%" }}><style>{CSS}</style>{list.map((s, i) => <section key={i} className="rs"><Art step={i} from={i ? i - 1 : null} /><div><h3 className="hd">{s.title}</h3><p className="le">{s.lead}</p><p className="tx">{s.text}</p></div></section>)}</div>
     if (layout === "stack")
         return <div className="gwp" ref={root} style={{ ...style, width: "100%" }}><style>{CSS}</style>{list.map((s, i) => <section key={i} className="cd" style={{ "--n": i, "--t": CARDS[i][0], "--k": CARDS[i][1], ...(onCanvas() ? { position: "relative", top: 0 } : {}) }}><div><h3 className="big">{s.title}</h3><div><p className="le">{s.lead}</p><p className="tx">{s.text}</p></div></div><Art step={i} from={Math.max(0, i - 1)} /></section>)}</div>
     return (
@@ -100,6 +105,6 @@ export default function GW_Process({ layout = "stage", steps = STEPS, style }) {
     )
 }
 addPropertyControls(GW_Process, {
-    layout: { type: ControlType.Enum, title: "Layout", options: ["stage", "stack"], optionTitles: ["Stage", "Stack"], defaultValue: "stage" },
+    layout: { type: ControlType.Enum, title: "Layout", options: ["stage", "stack", "row"], optionTitles: ["Stage", "Stack", "Row"], defaultValue: "stage" },
     steps: { type: ControlType.Array, title: "Steps", maxCount: 5, defaultValue: STEPS, control: { type: ControlType.Object, controls: { title: { type: ControlType.String }, lead: { type: ControlType.String, displayTextArea: true }, text: { type: ControlType.String, displayTextArea: true } } } },
 })

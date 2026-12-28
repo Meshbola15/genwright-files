@@ -15,6 +15,8 @@ const BOXES = {
     hire: [[32, 18, 168, 56, "b"], [208, 18, 400, 56, "t"], [1075, 20, 93, 52, "k"], [32, 146, 552, 64, "h"], [32, 228, 676, 20, "t"], [941, 20, 126, 52, "b"], [1177, 20, 231, 52, "t"], [1124, 208, 284, 40, "b"], [0, 282, 1440, 210, "p"], [0, 492, 864, 155, "p"], [864, 492, 168, 155, "b"], [1032, 492, 168, 155, "b"], [1200, 492, 240, 155, "b"], [0, 647, 1440, 104, "t"], [32, 775, 282, 125, "b"], [314, 775, 271, 125, "b"], [585, 775, 271, 125, "b"], [856, 775, 552, 125, "b"]],
 }
 const src = (f) => (!f ? "" : typeof f === "string" ? f : f.src || f.url || ""), clean = (u) => (/framerusercontent\.com\/images\//.test(u) ? u.split("?")[0] + "?scale-down-to=4096" : u)
+// A normal screen picture comes in two sizes; a long page picture stays whole, because Framer sizes by the longest side
+const sizes = (f) => { const u = src(f), m = /width=(\d+)&(?:amp;)?height=(\d+)/.exec(u); return /framerusercontent\.com\/images\//.test(u) && m && +m[1] > +m[2] ? { srcSet: [1024, 2048].map((w) => u.split("?")[0] + "?scale-down-to=" + w + " " + w + "w").join(", "), sizes: "(max-width: 809px) 100vw, 50vw" } : {} }
 const CSS = `.gws{position:relative;color:#000}.gws *{box-sizing:border-box}${presets({ h6: ".gws .cap" })}
 .gws .st{position:relative;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#EDECF7 radial-gradient(rgba(0,0,248,.2) 1px,transparent 1.4px) 0 0/22px 22px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .gws .bx{position:absolute;border:1.5px solid #0000F8;border-radius:5px;background:rgba(250,250,255,.72);transition:left .8s cubic-bezier(.65,0,.2,1),top .8s cubic-bezier(.65,0,.2,1),width .8s cubic-bezier(.65,0,.2,1),height .8s cubic-bezier(.65,0,.2,1),opacity .4s;transition-delay:calc(var(--i)*26ms);overflow:hidden}
@@ -66,7 +68,7 @@ export default function GW_SketchToReal({ scenes = SCENES, hold = 3.4, style }) 
             <style>{CSS}</style>
             <div className="st" ref={box} tabIndex={0} role="img" aria-label={`${now.name}: the sketch on one side and the finished ${now.kind} on the other. Use the arrow keys to compare them.`}>
                 {list.map((b, i) => <span key={i} className={"bx " + b[4]} style={{ "--i": i, left: b[0] / 14.4 + "%", top: b[1] / 9 + "%", width: b[2] / 14.4 + "%", height: b[3] / 9 + "%", opacity: b[2] && b[3] ? 1 : 0 }} />)}
-                <div className="re">{scenes.map((s, i) => (src(s.image) ? <img key={i} src={clean(src(s.image))} alt="" data-on={i === at} draggable={false} loading={i ? "lazy" : "eager"} /> : null))}</div>
+                <div className="re">{scenes.map((s, i) => (src(s.image) ? <img key={i} {...sizes(s.image)} src={clean(src(s.image))} alt="" data-on={i === at} draggable={false} loading={i ? "lazy" : "eager"} /> : null))}</div>
                 <div className="ln" />
             </div>
             <div className="cap"><a href={now.link || undefined}>{now.name} <span>{now.kind}</span></a><div className="dots" ref={dots}>{scenes.map((s, i) => <button key={i} type="button" aria-label={"Show " + s.name} aria-pressed={i === at} onClick={() => run.current && run.current(i)}><i /></button>)}</div></div>

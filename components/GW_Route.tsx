@@ -37,8 +37,8 @@ const CSS = `${presets({ h4: ".gwo .t", b3: ".gwo .x", h5: ".gwo .pin,.gwo .end"
  * @framerSupportedLayoutHeight auto
  * @framerIntrinsicWidth 1320
  */
-export default function GW_Route({ ways = WAYS, from = "You are here", to = "Where you want to go", style }) {
-    const list = (ways && ways.length ? ways : WAYS).slice(0, 3), [at, setAt] = React.useState(0), [spots, setSpots] = React.useState([]), [on, setOn] = React.useState(0), [here, setHere] = React.useState(false), root = React.useRef(null), road = React.useRef(null), ball = React.useRef(null), used = React.useRef(false)
+export default function GW_Route({ ways = WAYS, from = "You are here", to = "Where you want to go", auto = false, style }) {
+    const list = (ways && ways.length ? ways : WAYS).slice(0, 3), [at, setAt] = React.useState(0), [spots, setSpots] = React.useState([]), [on, setOn] = React.useState(0), [here, setHere] = React.useState(false), root = React.useRef(null), road = React.useRef(null), ball = React.useRef(null), used = React.useRef(!auto)
     const stops = String(list[at].stops || "").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 3)
     React.useEffect(() => {
         const p = road.current, L = p.getTotalLength(), calm = still()
@@ -73,5 +73,5 @@ export default function GW_Route({ ways = WAYS, from = "You are here", to = "Whe
 }
 addPropertyControls(GW_Route, {
     ways: { type: ControlType.Array, title: "Situations", maxCount: 3, defaultValue: WAYS, control: { type: ControlType.Object, controls: { title: { type: ControlType.String, displayTextArea: true }, text: { type: ControlType.String, displayTextArea: true }, stops: { type: ControlType.String, title: "Stops", description: "Three short stops, with commas between them." } } } },
-    from: { type: ControlType.String, title: "Start", defaultValue: "You are here" }, to: { type: ControlType.String, title: "End", defaultValue: "Where you want to go" },
+    from: { type: ControlType.String, title: "Start", defaultValue: "You are here" }, to: { type: ControlType.String, title: "End", defaultValue: "Where you want to go" }, auto: { type: ControlType.Boolean, title: "Change by itself", defaultValue: false },
 })

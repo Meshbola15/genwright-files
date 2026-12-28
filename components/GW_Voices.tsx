@@ -47,13 +47,13 @@ const CSS = `${presets({ h1: ".gwv .huge", h4: ".gwv .card blockquote", h5: ".gw
 const Quote = ({ p }) => { const q = p.quote || "", i = p.mark ? q.indexOf(p.mark) : -1; return i < 0 ? q : <>{q.slice(0, i)}<mark>{p.mark}</mark>{q.slice(i + p.mark.length)}</> }
 const Face = ({ p }) => (src(p.photo) ? <img className="ph" src={at(src(p.photo), 512)} alt="" draggable={false} loading="lazy" /> : <span className="ph" />)
 
-function Deck({ list, hint, style }) {
+function Deck({ list, hint, quiet, style }) {
     const pile = React.useRef(null), api = React.useRef({}), [top, setTop] = React.useState(0), n = list.length
     React.useEffect(() => {
         const box = pile.current, els = [...box.children]
         let order = list.map((_, i) => i), raf = 0, last = 0, hold = null, live = true
         const small = () => box.clientWidth < 560
-        const slot = (d) => { const k = Math.min(d, 3); return small() ? { x: 0, y: -k * 13, r: [0, 2.2, -1.8, 1][k], s: 1 - k * 0.045 } : { x: k * 27, y: k * 5 - 4, r: [-1.1, 1.9, 4.6, 7.2][k], s: 1 - k * 0.035 } }
+        const slot = (d) => { const k = Math.min(d, 3); if (quiet) return small() ? { x: 0, y: -k * 12, r: 0, s: 1 - k * 0.045 } : { x: k * 36, y: 0, r: 0, s: 1 - k * 0.045 }; return small() ? { x: 0, y: -k * 13, r: [0, 2.2, -1.8, 1][k], s: 1 - k * 0.045 } : { x: k * 27, y: k * 5 - 4, r: [-1.1, 1.9, 4.6, 7.2][k], s: 1 - k * 0.035 } }
         const C = els.map((_, i) => ({ ...slot(i), vx: 0, vy: 0, vr: 0, vs: 0, out: 0, to: "" }))
         const deal = () => order.forEach((c, d) => { els[c].style.zIndex = n - d; els[c].dataset.top = d === 0; els[c].style.setProperty("--dim", d ? 0.05 * d : 0); els[c].inert = d > 0; els[c].setAttribute("aria-hidden", d > 0) })
         const paint = () => C.forEach((c, i) => { els[i].style.transform = `translate3d(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px,0) rotate(${c.r.toFixed(3)}deg) scale(${c.s.toFixed(4)})` })
@@ -79,15 +79,15 @@ function Deck({ list, hint, style }) {
         const pull = (i) => { if (order[0] === i || C[i].out) return; if (calm) { order = [i, ...order.filter((k) => k !== i)]; jump(); return } C[i].out = 1; C[i].to = "top"; kick() }
         api.current = { next, pull }
         const down = (e) => { if (calm || e.button || e.target.closest("button")) return; const i = els.indexOf(e.target.closest(".card")); if (i !== order[0] || C[i].out) return; const r = box.getBoundingClientRect(); hold = { i, sx: e.clientX, sy: e.clientY, x: C[i].x, y: C[i].y, lean: e.clientY - r.top < r.height / 2 ? 1 : -1, vx: 0, px: e.clientX, t: performance.now() }; els[i].setPointerCapture(e.pointerId); kick() }
-        const move = (e) => { if (!hold) return; const c = C[hold.i], dx = e.clientX - hold.sx, now = performance.now(); hold.vx = hold.vx * 0.6 + ((e.clientX - hold.px) / Math.max(1, now - hold.t)) * 400; hold.px = e.clientX; hold.t = now; c.x = hold.x + dx; c.y = hold.y + (e.clientY - hold.sy) * (e.pointerType === "mouse" ? 1 : 0.25); c.r = -1 + dx * 0.035 * hold.lean; c.s = 1.015 }
+        const move = (e) => { if (!hold) return; const c = C[hold.i], dx = e.clientX - hold.sx, now = performance.now(); hold.vx = hold.vx * 0.6 + ((e.clientX - hold.px) / Math.max(1, now - hold.t)) * 400; hold.px = e.clientX; hold.t = now; c.x = hold.x + dx; c.y = hold.y + (e.clientY - hold.sy) * (e.pointerType === "mouse" ? 1 : 0.25); c.r = (quiet ? 0 : -1) + dx * (quiet ? 0.018 : 0.035) * hold.lean; c.s = 1.01 }
         const up = () => { if (!hold) return; const h = hold, c = C[h.i], dx = c.x - h.x; hold = null; c.vx = h.vx; if (Math.abs(dx) > box.clientWidth * 0.2 || (Math.abs(h.vx) > 420 && Math.abs(dx) > 24)) next(Math.sign(dx) || 1, 0); else if (Math.abs(dx) < 5) next(1); kick() }
         box.addEventListener("pointerdown", down); box.addEventListener("pointermove", move); box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up)
         deal(); paint()
         const eye = new IntersectionObserver((a) => { if (!a[a.length - 1].isIntersecting) return; eye.disconnect(); order.forEach((i, d) => { C[i].wait = (n - d) * 0.09 }); kick() }, { threshold: 0.25 })
-        if (!calm && box.getBoundingClientRect().top > innerHeight * 0.75) { C.forEach((c, i) => { c.y = innerHeight * 0.7; c.x = (i - 2) * 90; c.r = (i - 2) * 14 }); paint(); eye.observe(box) }
+        if (!calm && !quiet && box.getBoundingClientRect().top > innerHeight * 0.75) { C.forEach((c, i) => { c.y = innerHeight * 0.7; c.x = (i - 2) * 90; c.r = (i - 2) * 14 }); paint(); eye.observe(box) }
         const size = new ResizeObserver(() => (calm ? jump() : kick())); size.observe(box)
         return () => { live = false; cancelAnimationFrame(raf); eye.disconnect(); size.disconnect(); box.removeEventListener("pointerdown", down); box.removeEventListener("pointermove", move); box.removeEventListener("pointerup", up); box.removeEventListener("pointercancel", up) }
-    }, [n])
+    }, [n, quiet])
     return (
         <div className="gwv deck" style={{ ...style, width: "100%" }}><style>{CSS}</style>
             <div><div className="who">{list.map((p, i) => <button key={i} type="button" aria-pressed={i === top} aria-label={`Read what ${p.name} said`} onClick={() => api.current.pull(i)}><Face p={p} /><span><span className="nm">{p.name}</span><span className="rl">{p.role}</span></span></button>)}</div>{hint ? <p className="hint">{hint}</p> : null}</div>
@@ -124,13 +124,14 @@ function Words({ list, every, style }) {
  * @framerSupportedLayoutHeight auto
  * @framerIntrinsicWidth 1320
  */
-export default function GW_Voices({ layout = "cards", people = PEOPLE, hint = "Drag the card, or pick a name.", every = 8, style }) {
+export default function GW_Voices({ layout = "cards", people = PEOPLE, hint = "Drag the card, or pick a name.", every = 8, quiet = true, style }) {
     const list = people && people.length ? people : PEOPLE
-    return layout === "words" ? <Words list={list} every={every} style={style} /> : <Deck list={list} hint={hint} style={style} />
+    return layout === "words" ? <Words list={list} every={every} style={style} /> : <Deck list={list} hint={hint} quiet={quiet} style={style} />
 }
 addPropertyControls(GW_Voices, {
     layout: { type: ControlType.Enum, title: "Layout", options: ["cards", "words"], optionTitles: ["Cards", "Big words"], defaultValue: "cards" },
     people: { type: ControlType.Array, title: "People", defaultValue: PEOPLE, control: { type: ControlType.Object, controls: { name: { type: ControlType.String }, role: { type: ControlType.String }, photo: { type: ControlType.ResponsiveImage }, quote: { type: ControlType.String, displayTextArea: true }, mark: { type: ControlType.String, title: "Key words", displayTextArea: true, description: "Copy these exactly from the quote." }, tint: { type: ControlType.Color, title: "Card" }, ink: { type: ControlType.Color, title: "Text" } } } },
     hint: { type: ControlType.String, title: "Hint", defaultValue: "Drag the card, or pick a name.", hidden: (p) => p.layout === "words" },
+    quiet: { type: ControlType.Boolean, title: "Tidy stack", description: "Off: the cards lie tilted and fly in.", defaultValue: true, hidden: (p) => p.layout === "words" },
     every: { type: ControlType.Number, title: "Change every", min: 4, max: 20, unit: "s", defaultValue: 8, hidden: (p) => p.layout !== "words" },
 })

@@ -15,6 +15,8 @@ const src = (img) => (img && img.src) || img || ""
 const SANS = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
 const BTN = `.gwb{display:inline-flex;align-items:center;gap:13px;height:50px;padding:0 24px;border:1px solid currentColor;border-radius:99px;font:400 16px/1 ${HEAD};letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;background:none;color:inherit;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .3s;text-decoration:none;box-sizing:border-box}
 .gwb::before{content:"";position:absolute;inset:-1px;background:#000;border-radius:99px;transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}.gwb:hover{color:#fff}.gwb:hover::before{transform:none}.gwb svg{width:13px;height:13px}.gwb.i{width:50px;padding:0;justify-content:center}.gwb:focus-visible{outline:2px solid #F95523;outline-offset:4px}
+/* The phone layout, set before the script runs so nothing jumps while the page loads */
+@media(max-width:979.98px){.gwh-s{min-height:760px!important}.gwh-a{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding:92px 18px 0!important}.gwh-h{margin-top:12px!important}.gwh-b{padding:0 18px 32px!important}.gwh-w{display:none!important}}
 @media(prefers-reduced-motion:reduce){.gwb,.gwb::before{transition:none}}`
 const Ico = ({ d }) => <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={d} /></svg>
 const UP = "M1.5 12.5 12.5 1.5M3.5 1.5h9v9"
@@ -118,13 +120,13 @@ export default function GW_AxleHero(props) {
     }, [url, auto, base, narrow, JSON.stringify(projects)])
     const step = (k) => (api.current ? api.current.go(k) : setAt((at + k + projects.length) % projects.length)), head = { margin: 0, fontWeight: 400, fontFamily: SANS, ...face(titleFont) }
     return (
-        <section ref={box} style={{ ...style, position: "relative", width: "100%", height: "100%", minHeight: narrow ? 760 : 700, overflow: "hidden", isolation: "isolate", background, color: "#000", fontFamily: SANS, letterSpacing: "-0.02em", ...face(bodyFont, BOOK) }}>
+        <section ref={box} className="gwh-s" style={{ ...style, position: "relative", width: "100%", height: "100%", minHeight: narrow ? 760 : 700, overflow: "hidden", isolation: "isolate", background, color: "#000", fontFamily: SANS, letterSpacing: "-0.02em", ...face(bodyFont, BOOK) }}>
             <style>{BTN}</style>
             <div ref={stage} style={{ position: "absolute", inset: 0 }}>{!url && <Hint />}</div>
-            <div ref={a} style={{ position: "relative", zIndex: 2, pointerEvents: "none", display: "grid", gridTemplateColumns: narrow ? "minmax(0,1fr)" : "minmax(0,2.35fr) minmax(0,1fr)", gap: narrow ? 16 : "20px 50px", alignItems: "end", maxWidth: "max(1560px, 86vw)", margin: "0 auto", boxSizing: "border-box", padding: `${narrow ? 92 : top}px ${narrow ? 18 : side}px 0` }}>
+            <div ref={a} className="gwh-a" style={{ position: "relative", zIndex: 2, pointerEvents: "none", display: "grid", gridTemplateColumns: narrow ? "minmax(0,1fr)" : "minmax(0,2.35fr) minmax(0,1fr)", gap: narrow ? 16 : "20px 50px", alignItems: "end", maxWidth: "max(1560px, 86vw)", margin: "0 auto", boxSizing: "border-box", padding: `${narrow ? 92 : top}px ${narrow ? 18 : side}px 0` }}>
                 <div>
                     <p style={{ ...head, fontSize: 16, lineHeight: 1.2, letterSpacing: "-0.04em", color: "rgba(0,0,0,.56)" }}>{tag}</p>
-                    <h1 style={{ ...head, marginTop: narrow ? 12 : 22, maxWidth: "10.4em", fontSize: "clamp(42px,5.9vw,max(92px,5.1vw))", lineHeight: 0.92, letterSpacing: "-0.075em", textWrap: "balance" }}>{title}</h1>
+                    <h1 className="gwh-h" style={{ ...head, marginTop: narrow ? 12 : 22, maxWidth: "10.4em", fontSize: "clamp(42px,5.9vw,max(92px,5.1vw))", lineHeight: 0.92, letterSpacing: "-0.075em", textWrap: "balance" }}>{title}</h1>
                 </div>
                 <div>
                     <p style={{ margin: "0 0 26px", maxWidth: "24.5em", fontSize: "clamp(17px,1.7vw,max(24px,1.28vw))", lineHeight: 1.3, color: "#272727" }}>{lead}</p>
@@ -135,13 +137,13 @@ export default function GW_AxleHero(props) {
                 </div>
             </div>
             <div style={{ position: "absolute", zIndex: 2, left: 0, right: 0, bottom: 0, pointerEvents: "none" }}>
-                <div ref={b} style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24, maxWidth: "max(1560px, 86vw)", margin: "0 auto", boxSizing: "border-box", padding: `0 ${narrow ? 18 : side}px 32px` }}>
+                <div ref={b} className="gwh-b" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24, maxWidth: "max(1560px, 86vw)", margin: "0 auto", boxSizing: "border-box", padding: `0 ${narrow ? 18 : side}px 32px` }}>
                     <div aria-live="polite">
                         <p style={{ ...head, fontSize: "clamp(30px,3.4vw,max(52px,2.8vw))", lineHeight: 1, letterSpacing: "-0.072em" }}>{p.name}</p>
-                        {!narrow && <p style={{ margin: "8px 0 0", fontSize: 18, lineHeight: 1.35, color: "rgba(0,0,0,.56)" }}>{p.line}</p>}
+                        {!narrow && <p className="gwh-w" style={{ margin: "8px 0 0", fontSize: 18, lineHeight: 1.35, color: "rgba(0,0,0,.56)" }}>{p.line}</p>}
                     </div>
                     <div style={{ display: "flex", gap: 12, pointerEvents: "auto" }}>
-                        {!narrow && <a className="gwb" href={link(p.slug)}>View case study <Ico d={UP} /></a>}
+                        {!narrow && <a className="gwb gwh-w" href={link(p.slug)}>View case study <Ico d={UP} /></a>}
                         <button className="gwb i" aria-label="Previous project" onClick={() => step(-1)}><Ico d="M13 7H1.5M6.5 2l-5 5 5 5" /></button>
                         <button className="gwb i" aria-label="Next project" onClick={() => step(1)}><Ico d="M1 7h11.5M7.5 2l5 5-5 5" /></button>
                     </div>
