@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* GenWright Studio - Beams (Three.js)
-   The same 190 beams build a bridge, code, a website, a dashboard and a wheel as the page scrolls. Fill the section with it, then put the text over it. */
+   The same 190 beams build the letters GW, then code, a website, a dashboard and a wheel as the page scrolls. Fill the section with it, then put the text over it. */
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 import * as THREE from "https://esm.sh/three@0.159.0"
@@ -12,17 +12,12 @@ const ring = (cx, cy, z, r, n, w, d) => Array.from({ length: n }, (_, i) => { co
 /* The first beam of every shape is the orange one */
 const SHAPES = [
     () => {
-        const o = [], X = (i) => -5 + i * 1.25, y = -0.9, h = 1.75
-        for (const z of [1.05, -1.05]) {
-            for (let i = 0; i < 8; i++) o.push(beam([X(i), y, z], [X(i + 1), y, z], 0.2))
-            for (let i = 1; i < 7; i++) o.push(beam([X(i), y + h, z], [X(i + 1), y + h, z], 0.18))
-            for (let i = 1; i < 8; i++) o.push(beam([X(i), y, z], [X(i), y + h, z], 0.1))
-            for (let i = 0; i < 4; i++) { o.push(beam([X(i), y, z], [X(i + 1), y + h, z], 0.13)); o.push(beam([X(8 - i), y, z], [X(7 - i), y + h, z], 0.13)) }
-        }
-        for (let i = 1; i < 8; i++) o.push(beam([X(i), y + h, 1.05], [X(i), y + h, -1.05], 0.1))
-        for (let i = 0; i < 36; i++) o.push(beam([-4.86 + i * 0.278, y + 0.13, 0.95], [-4.86 + i * 0.278, y + 0.13, -0.95], 0.06, 0.22))
-        for (const s of [-1, 1]) for (let i = 0; i < 5; i++) o.push(beam([s * 4.8, y - 0.3 - i * 0.3, 1.15], [s * 4.8, y - 0.3 - i * 0.3, -1.15], 0.27, 0.8 - i * 0.03))
-        return [beam([X(3) + 0.02, y + h, 1.05], [X(5) - 0.02, y + h, 1.05], 0.3, 0.3), ...o]
+        const o = [], Z = [-0.44, 0, 0.44], cx = -2.6, R = 1.95
+        for (const q of [-0.27, 0, 0.27]) for (const z of Z) for (let i = 0; i < 8; i++) { const p = (k) => { const t = ((42 + k * 34.5) / 180) * Math.PI; return [cx + Math.cos(t) * (R + q), Math.sin(t) * (R + q), z] }; o.push(beam(p(i + 0.02), p(i + 0.98), 0.24, 0.4)) }
+        for (const q of [-0.27, 0, 0.27]) for (const z of Z) o.push(beam([cx + 1.4 + q, -1.3, z], [cx + 1.4 + q, -0.36, z], 0.24, 0.4))
+        const W = [[0.05, 2.1], [1.25, -2.05], [2.5, 1.5], [3.75, -2.05], [4.95, 2.1]]
+        for (let j = 0; j < 4; j++) { const [x0, y0] = W[j], [x1, y1] = W[j + 1]; for (const q of [-0.27, 0, 0.27]) for (const z of Z) for (let k = 0; k < 2; k++) { const f = (t) => [x0 + (x1 - x0) * t + q, y0 + (y1 - y0) * t, z]; o.push(beam(f(k / 2), f((k + 1) / 2), 0.24, 0.4)) } }
+        return [beam([cx + 0.2, -0.08, 0], [cx + 1.95, -0.08, 0], 0.5, 1.45), ...o]
     },
     () => {
         const o = [], line = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l; for (const s of [-1, 0, 1]) for (const z of [-0.42, 0, 0.42]) for (let k = 0; k < 4; k++) { const f = (t) => [a[0] + dx * t + nx * s * 0.27, a[1] + dy * t + ny * s * 0.27, z]; o.push(beam(f(k / 4), f((k + 1) / 4), 0.24, 0.38)) } }
@@ -92,10 +87,10 @@ function mount(el, root, o) {
     const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x) }, C = [o.main, o.main, o.main, o.main, o.dark, o.main, o.main, o.light].map((c) => new THREE.Color(c)), key = new THREE.Color(o.accent)
     for (let i = 0; i < N; i++) mesh.setColorAt(i, i ? C[Math.floor(rnd(i, 1) * C.length)] : key)
     const S = SHAPES.map((f) => place(f())), push = Array.from({ length: N }, () => V(0, 0, 0)), p = V(), q = new THREE.Quaternion(), e = new THREE.Euler(), t2 = new THREE.Quaternion(), s = V(), m = new THREE.Matrix4(), ray = new THREE.Raycaster(), wall = new THREE.Plane(), hit = V(), loc = V(), dir = V()
-    const YAW = [-0.5, -0.42, -0.36, -0.52, -0.72], PITCH = [0.13, 0.1, 0.08, 0.2, 0.1]
+    const YAW = [-0.38, -0.42, -0.36, -0.52, -0.72], PITCH = [0.13, 0.1, 0.08, 0.2, 0.1]
     let W = 1, H = 1, raf = 0, on = true, born = 0, seen = null, mx = 0, my = 0, lx = 0, ly = 0, live = false, roll = 0, last = 0
     const size = () => { W = el.clientWidth || 1; H = el.clientHeight || 1; gl.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix() }
-    const want = () => { const r = root.getBoundingClientRect(); return cut(-r.top / (H || 1) - 1, 0, S.length - 1) }
+    const want = () => { const r = root.getBoundingClientRect(); return cut(-r.top / (H || 1), 0, S.length - 1) }
     const draw = (now) => {
         raf = 0
         if (!born) born = now
@@ -138,6 +133,6 @@ export default function GW_Beams({ main = "#0000F8", accent = "#F95523", dark = 
     React.useEffect(() => {
         try { return mount(stage.current, root.current, { main, accent, dark, light, calm: canvas || matchMedia("(prefers-reduced-motion: reduce)").matches }) } catch (e) { console.warn("3D is not available here", e) }
     }, [main, accent, dark, light])
-    return <div ref={root} style={{ ...style, width: "100%", height: "100%" }}><div ref={stage} role="img" aria-label="Blue beams that form a bridge, then code, a website, a dashboard and a wheel" style={{ position: "sticky", top: 0, width: "100%", height: canvas ? "min(100%, 900px)" : "100svh", overflow: "hidden" }} /></div>
+    return <div ref={root} style={{ ...style, width: "100%", height: "100%" }}><div ref={stage} role="img" aria-label="Blue beams that form the letters GW, then code, a website, a dashboard and a wheel" style={{ position: "sticky", top: 0, width: "100%", height: canvas ? "min(100%, 900px)" : "100svh", overflow: "hidden" }} /></div>
 }
 addPropertyControls(GW_Beams, { main: { type: ControlType.Color, title: "Beams", defaultValue: "#0000F8" }, accent: { type: ControlType.Color, title: "Key beam", defaultValue: "#F95523" }, dark: { type: ControlType.Color, title: "Dark ones", defaultValue: "#00009C" }, light: { type: ControlType.Color, title: "Light ones", defaultValue: "#C9CEFF" } })
