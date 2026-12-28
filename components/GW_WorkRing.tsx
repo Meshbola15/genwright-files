@@ -37,7 +37,7 @@ export default function GW_WorkRing({ projects = [], turn = 4.5, style }) {
         const paint = () => {
             const W = el.clientWidth, small = W < 810, open = 1 - Math.pow(1 - born, 3)
             // Where a picture sits when it is in front, next in line, or waiting out of sight
-            const SPOT = small ? [[0, 1, 0, 1], [0.62, 0.72, 0, 0], [0.8, 0.5, 0, 0]] : [[0, 1, 0, 1], [0.37, 0.47, 26, 1], [0.56, 0.3, 40, 0]]
+            const SPOT = small ? [[0, 1, 0, 1], [0.62, 0.72, 0, 0], [0.8, 0.5, 0, 0]] : [[0, 1, 0, 1], [0.365, 0.44, 24, 1], [0.56, 0.3, 40, 0]]
             cards.forEach((c, i) => {
                 const d = wrap(i - pos), far = Math.abs(d), side = d < 0 ? -1 : 1
                 if (far >= 2) { c.style.visibility = "hidden"; return }
