@@ -27,10 +27,10 @@ const CSS = `${presets({ h4: ".gwo .t", b3: ".gwo .x", h5: ".gwo .pin,.gwo .end"
 .gwo .way:focus-visible{outline:2px solid #FAFAFF;outline-offset:4px}
 .gwo .map{position:relative;width:100%;aspect-ratio:720/560}.gwo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.gwo path{fill:none;stroke:#FAFAFF;stroke-linecap:round;stroke-linejoin:round}
 .gwo .dash{stroke-width:2;stroke-dasharray:2 12;opacity:.6}.gwo .road{stroke-width:7}
-.gwo .pin{position:absolute;padding:11px 16px 12px;border-radius:99px;background:#FAFAFF;color:#000;white-space:nowrap;transform:translate(-50%,-50%) scale(.3) rotate(-14deg);opacity:0;transition:transform .55s cubic-bezier(.3,1.7,.4,1),opacity .2s}.gwo .pin[data-on=true]{opacity:1;transform:translate(-50%,-50%)}
+.gwo .pin{position:absolute;padding:14px 17px 10px;border-radius:99px;background:#FAFAFF;color:#000;white-space:nowrap;transform:translate(-50%,-50%) scale(.3) rotate(-14deg);opacity:0;transition:transform .55s cubic-bezier(.3,1.7,.4,1),opacity .2s}.gwo .pin[data-on=true]{opacity:1;transform:translate(-50%,-50%)}
 .gwo .end{position:absolute;white-space:nowrap;transform:translate(-50%,-50%)}.gwo .halo{fill:none;stroke:#F95523;stroke-width:3;transform-box:fill-box;transform-origin:50% 50%;opacity:0}.gwo [data-here=true] .halo{animation:gwoH 1.6s cubic-bezier(.2,.7,.3,1) 2}.gwo [data-here=true] .halo+.halo{animation-delay:.25s}@keyframes gwoH{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(3.4)}}
-@media(max-width:1199.98px){.gwo{gap:36px}.gwo .pin{padding:9px 13px 10px}}
-@media(max-width:809.98px){.gwo{display:flex;flex-direction:column;align-items:stretch;gap:20px}.gwo .map{order:-1}.gwo .way{padding:18px 0}.gwo .pin{padding:8px 12px 9px;font-size:15px}.gwo .end{font-size:15px}}
+@media(max-width:1199.98px){.gwo{gap:36px}.gwo .pin{padding:11px 14px 8px}}
+@media(max-width:809.98px){.gwo{display:flex;flex-direction:column;align-items:stretch;gap:20px}.gwo .map{order:-1}.gwo .way{padding:18px 0}.gwo .pin{padding:10px 13px 7px;font-size:15px}.gwo .end{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.gwo *{transition:none!important;animation:none!important}}`
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed

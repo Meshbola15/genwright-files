@@ -40,7 +40,7 @@ export default function GW_Footer({ title = "What does your business need next?"
             W = el.clientWidth; if (!W) return
             el.style.setProperty("--fs", "200px"); const w = sp.map((s) => s.offsetWidth / 200), sum = w.reduce((a, b, i) => a + b + (i ? pair(letters[i - 1], letters[i]) : 0), 0), pad = W < 810 ? 10 : W * 0.028; fs = (W - pad * 2) / sum
             el.style.setProperty("--fs", fs.toFixed(2) + "px"); let x = pad - fs * 0.02
-            sp.forEach((s, i) => { if (i) x += pair(letters[i - 1], letters[i]) * fs; const o = L[i] || { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, wait: i * 0.075 + (i % 3) * 0.05 }; o.home = x; o.w = w[i] * fs; if (!L[i] && !calm) { o.y = -(el.offsetTop + fs * 1.3); o.r = (i % 2 ? 1 : -1) * (14 + i * 3) } L[i] = o; x += w[i] * fs }); paint()
+            sp.forEach((s, i) => { if (i) x += pair(letters[i - 1], letters[i]) * fs; const o = L[i] || { x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, wait: calm ? 0 : i * 0.075 + (i % 3) * 0.05 }; o.home = x; o.w = w[i] * fs; if (!L[i] && !calm) { o.y = -(el.offsetTop + fs * 1.3); o.r = (i % 2 ? 1 : -1) * (14 + i * 3) } L[i] = o; x += w[i] * fs }); paint()
         }
         const paint = () => L.forEach((o, i) => { sp[i].style.visibility = fell && !(o.wait > 0) ? "visible" : "hidden"; sp[i].style.transform = `translate3d(${(o.home + o.x).toFixed(1)}px,${o.y.toFixed(1)}px,0) rotate(${o.r.toFixed(2)}deg)` })
         const step = (now) => {
@@ -72,7 +72,7 @@ export default function GW_Footer({ title = "What does your business need next?"
     return (
         <div className="gwf" style={{ ...style, width: "100%", "--bg": background, "--ink": color }}><style>{CSS}</style>
             <div className="in"><div><h2 className="h">{title}</h2>{text ? <p className="x">{text}</p> : null}<div className="bs"><a className="b" href={link} {...ext(link)}>{button}{arrow}</a>{second ? <a className="b" href={secondLink} {...ext(secondLink)}>{second}{arrow}</a> : null}</div></div>
-                <nav className="ln" aria-label="Footer">{(columns || []).map((c, i) => <div key={i}><small>{c.title}</small>{(c.links || []).map((l, k) => <a key={k} href={l.link} {...ext(l.link)}>{l.text}</a>)}</div>)}</nav></div>
+                <nav className="ln" aria-label="Footer">{(columns || []).map((c, i) => <div key={i}><small>{c.title}</small>{((c.links && c.links.length ? c.links : (COLS.find((d) => d.title === c.title) || {}).links) || []).map((l, k) => <a key={k} href={l.link} {...ext(l.link)}>{l.text}</a>)}</div>)}</nav></div>
             <div className="bt"><span>{legal}</span><button type="button" onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>Back to top</button></div>
             <div className="wd" ref={wd} role="img" aria-label={word} style={{ "--fs": "15cqw" }}>{letters.map((c, i) => <span key={i} aria-hidden="true">{c}</span>)}</div>
         </div>
