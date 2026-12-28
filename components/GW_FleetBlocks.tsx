@@ -635,8 +635,8 @@ function mountFleet(THREE, el, o) {
       });
       z += deep + 2.3;
     });
-    cz = (z - 2.3) / 2; root.position.set(0, 0, -cz);
-    const a = S.w / S.h; zoomTo = Math.max((maxX + 2.2) / a * 0.98, (z - 1) * 0.9 + (o.tall && o.tall() ? 5 : 3.2)); if (first) zoom = zoomTo;
+    cz = (z - 2.3) / 2; root.position.set(narrow ? -0.75 : 0, 0, -cz);
+    const a = S.w / S.h; zoomTo = Math.max((maxX + (narrow ? 3 : 2.2)) / a * 0.98, (z - 1) * 0.9 + (o.tall && o.tall() ? 5 : 3.2)); if (first) zoom = zoomTo;
     first = false; since = 0;
   }
   const ray = new THREE.Raycaster(), pt = new THREE.Vector2(), v = new THREE.Vector3();
