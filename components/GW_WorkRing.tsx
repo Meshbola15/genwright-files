@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* GenWright Studio - Work ring
-   Projects on the inside of a big wheel. Drag, swipe or use the arrows to turn it; the one in front plays its film. Make it full width, height Auto. */
+   Projects on a wheel. Drag, swipe or use the arrows to turn it; the one in front plays its film. Every picture keeps its own shape, so nothing is cut off. Make it full width, height Auto. */
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
@@ -13,13 +13,13 @@ const still = () => onCanvas() || matchMedia("(prefers-reduced-motion: reduce)")
 const src = (f) => (!f ? "" : typeof f === "string" ? f : f.src || f.url || "")
 const at = (u, w) => (/framerusercontent\.com\/images\//.test(u) && !/\.(gif|svg)/.test(u) ? u.split("?")[0] + "?scale-down-to=" + w : u)
 const CSS = `${presets({ h4: ".gwr .nm", b4: ".gwr .li,.gwr .kd" })}
-.gwr{position:relative;color:#000;container-type:inline-size;overflow:hidden}.gwr .sc{--w:31cqw}.gwr *{box-sizing:border-box}
-.gwr .sc{position:relative;height:calc(var(--w)*.7 + 9cqw);perspective:78cqw;perspective-origin:50% 46%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.gwr .sc:active{cursor:grabbing}
-.gwr .c{position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.7);margin:calc(var(--w)*-.35) 0 0 calc(var(--w)*-.5);border-radius:1cqw;overflow:hidden;background:var(--t);will-change:transform;backface-visibility:hidden}
-.gwr .c>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;pointer-events:none}.gwr .c video{opacity:0;transition:opacity .5s}.gwr .c video[data-go=true]{opacity:1}.gwr .c::after{content:"";position:absolute;inset:0;background:#FAFAFF;opacity:var(--v,0)}
+.gwr{position:relative;color:#000;container-type:inline-size;overflow:hidden}.gwr *{box-sizing:border-box}
+.gwr .sc{--w:48cqw;--h:30cqw;position:relative;height:calc(var(--h) + 5cqw);perspective:120cqw;perspective-origin:50% 50%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.gwr .sc:active{cursor:grabbing}
+.gwr .c{position:absolute;left:50%;top:50%;--k:min(var(--w),calc(var(--h)*var(--r)));width:var(--k);height:calc(var(--k)/var(--r));margin:calc(var(--k)/var(--r)*-.5) 0 0 calc(var(--k)*-.5);border-radius:1cqw;overflow:hidden;background:var(--t);will-change:transform;backface-visibility:hidden;transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),margin .5s cubic-bezier(.22,1,.36,1)}
+.gwr .c>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}.gwr .c video{opacity:0;transition:opacity .4s .15s;background:var(--t)}.gwr .c video[data-go=true]{opacity:1}
 .gwr .cp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:30px;padding:0 60px;max-width:1740px;margin:0 auto;min-height:92px}.gwr .cp a{color:inherit;text-decoration:none}.gwr .mid{text-align:center;max-width:34em}.gwr .mid a,.gwr .mid span{display:block}.gwr .mid .li{margin-top:9px;color:rgba(0,0,0,.62);text-wrap:balance}.gwr .mid>div{animation:gwrU .5s cubic-bezier(.22,1,.36,1)}@keyframes gwrU{from{opacity:0;transform:translateY(12px)}}
 .gwr .kd{justify-self:start;color:rgba(0,0,0,.55)}.gwr .ar{justify-self:end;display:flex;gap:8px}.gwr .ar button{width:52px;height:52px;border-radius:50%;border:1px solid #000;background:none;color:#000;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}.gwr .ar button:hover{background:#000;color:#fff}.gwr button:focus-visible,.gwr a:focus-visible,.gwr .sc:focus-visible{outline:2px solid #0000F8;outline-offset:3px}
-@container(max-width:809px){.gwr .sc{--w:74cqw;height:calc(var(--w)*.7 + 16cqw);perspective:190cqw}.gwr .c{border-radius:12px}.gwr .cp{display:flex;flex-direction:column;gap:18px;padding:0 20px;min-height:200px}.gwr .kd{display:none}}
+@container(max-width:809px){.gwr .sc{--w:calc(100cqw - 40px);--h:62cqw;height:calc(var(--h) + 24px)}.gwr .c{border-radius:12px}.gwr .cp{display:flex;flex-direction:column;gap:18px;padding:0 20px;min-height:200px}.gwr .kd{display:none}}
 @media(min-width:810px) and (max-width:1199.98px){.gwr .cp{padding:0 40px}}
 @media(prefers-reduced-motion:reduce){.gwr *{animation:none!important;transition:none!important}}`
 /**
@@ -28,20 +28,22 @@ const CSS = `${presets({ h4: ".gwr .nm", b4: ".gwr .li,.gwr .kd" })}
  * @framerIntrinsicWidth 1440
  */
 export default function GW_WorkRing({ projects = [], turn = 4.5, style }) {
-    const list = projects || [], n = list.length, sc = React.useRef(null), api = React.useRef({}), [top, setTop] = React.useState(0), [play, setPlay] = React.useState(-1), p = list[top] || {}
+    const list = projects || [], n = list.length, sc = React.useRef(null), api = React.useRef({}), [top, setTop] = React.useState(0), [play, setPlay] = React.useState(-1), [shape, setShape] = React.useState({}), p = list[top] || {}
     React.useEffect(() => {
         const el = sc.current; if (!el || !n) return
         const cards = [...el.children], calm = still()
         let pos = 0, goal = 0, vel = 0, raf = 0, last = 0, idle = 0, hold = null, on = false, hot = false, front = 0, mx = 0, tilt = 0, born = calm ? 1 : 0, alive = true
         const wrap = (d) => ((((d + n / 2) % n) + n) % n) - n / 2
         const paint = () => {
-            const W = el.clientWidth, w = cards[0].offsetWidth, step = W < 810 ? 0.42 : 0.37, R = (w * 1.07) / 2 / Math.tan(step / 2), open = 1 - Math.pow(1 - born, 3)
+            const W = el.clientWidth, small = W < 810, open = 1 - Math.pow(1 - born, 3)
+            // Where a picture sits when it is in front, next in line, or waiting out of sight
+            const SPOT = small ? [[0, 1, 0, 1], [0.62, 0.72, 0, 0], [0.8, 0.5, 0, 0]] : [[0, 1, 0, 1], [0.37, 0.47, 26, 1], [0.56, 0.3, 40, 0]]
             cards.forEach((c, i) => {
-                const d = wrap(i - pos), a = d * step * (0.35 + 0.65 * open) + tilt * 0.05, far = Math.abs(d)
-                if (far > 3.4) { c.style.visibility = "hidden"; return }
-                const near = Math.max(0, 1 - far)
-                c.style.visibility = "visible"; c.style.zIndex = 50 - Math.round(far * 10) + (near > 0.5 ? 20 : 0); c.style.setProperty("--v", (Math.min(0.42, far * 0.16) + (1 - open)).toFixed(3))
-                c.style.transform = `translate3d(${(R * Math.sin(a)).toFixed(1)}px,${((1 - open) * 120 * (1 + far)).toFixed(1)}px,${(R * (1 - Math.cos(a)) - w * 0.16 + near * w * 0.3).toFixed(1)}px) rotateY(${(-a * 57.2958).toFixed(2)}deg)`
+                const d = wrap(i - pos), far = Math.abs(d), side = d < 0 ? -1 : 1
+                if (far >= 2) { c.style.visibility = "hidden"; return }
+                const k = Math.floor(far), u = far - k, A = SPOT[k], B = SPOT[k + 1], m = (n) => A[n] + (B[n] - A[n]) * u
+                c.style.visibility = "visible"; c.style.zIndex = 50 - Math.round(far * 10); c.style.opacity = (m(3) * open).toFixed(3)
+                c.style.transform = `translate3d(${(side * m(0) * W * (0.4 + 0.6 * open)).toFixed(1)}px,${((1 - open) * 110).toFixed(1)}px,0) rotateY(${(-side * m(2) + tilt * (1 - Math.min(1, far)) * 7).toFixed(2)}deg) scale(${m(1).toFixed(4)})`
             })
             const f = ((Math.round(pos) % n) + n) % n; if (f !== front) { front = f; setTop(f); setPlay(-1) }
         }
@@ -55,7 +57,7 @@ export default function GW_WorkRing({ projects = [], turn = 4.5, style }) {
         const go = (k) => { goal = Math.round(goal) + k; idle = -3; if (calm) { pos = goal; paint(); setPlay(-1) } else kick() }
         api.current = { go }
         const down = (e) => { if (e.button) return; hold = { x: e.clientX, from: pos, px: e.clientX, t: performance.now(), v: 0, card: e.target.closest(".c") }; el.setPointerCapture(e.pointerId); setPlay(-1) }
-        const move = (e) => { const r = el.getBoundingClientRect(); if (e.pointerType === "mouse") mx = ((e.clientX - r.left) / r.width - 0.5) * -2; if (!hold) return; const w = cards[0].offsetWidth, now = performance.now(); hold.v = hold.v * 0.6 + (-(e.clientX - hold.px) / w / Math.max(1, now - hold.t)) * 400; hold.px = e.clientX; hold.t = now; pos = hold.from - (e.clientX - hold.x) / w; goal = pos; if (calm) paint() }
+        const move = (e) => { const r = el.getBoundingClientRect(); if (e.pointerType === "mouse") mx = ((e.clientX - r.left) / r.width - 0.5) * -2; if (!hold) return; const w = el.clientWidth * (el.clientWidth < 810 ? 0.62 : 0.37), now = performance.now(); hold.v = hold.v * 0.6 + (-(e.clientX - hold.px) / w / Math.max(1, now - hold.t)) * 400; hold.px = e.clientX; hold.t = now; pos = hold.from - (e.clientX - hold.x) / w; goal = pos; if (calm) paint() }
         const up = (e) => { if (!hold) return; const h = hold; hold = null; if (Math.abs(e.clientX - h.x) < 6) { goal = Math.round(h.from); const i = cards.indexOf(h.card); if (i >= 0) { const d = Math.round(wrap(i - goal)); if (!d) { const u = list[i].link; if (u) /^https?:/.test(u) ? open(u, "_blank", "noopener") : (location.href = u) } else go(d) } return } vel = h.v; goal = Math.round(pos + Math.max(-2, Math.min(2, h.v * 0.22))); idle = -3; if (calm) { pos = goal; paint() } }
         const key = (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); go(e.key === "ArrowRight" ? 1 : -1) } }
         const eye = new IntersectionObserver((a) => { on = a[a.length - 1].isIntersecting; last = 0; if (on && !calm) kick() }, { threshold: 0.15 }), size = new ResizeObserver(paint)
@@ -64,10 +66,11 @@ export default function GW_WorkRing({ projects = [], turn = 4.5, style }) {
         el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); el.addEventListener("keydown", key); el.addEventListener("pointerenter", enter); el.addEventListener("pointerleave", leave)
         return () => { alive = false; cancelAnimationFrame(raf); eye.disconnect(); size.disconnect(); el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.removeEventListener("keydown", key); el.removeEventListener("pointerenter", enter); el.removeEventListener("pointerleave", leave) }
     }, [n, turn])
+    const measure = (i, e) => { const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z) setShape((o) => (o[i] === z ? o : { ...o, [i]: z })) }
     const Arrow = ({ flip }) => <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" style={flip ? { transform: "scaleX(-1)" } : undefined}><path d="M1 9h15M10 3l6 6-6 6" /></svg>
     return (
         <div className="gwr" style={{ ...style, width: "100%" }}><style>{CSS}</style>
-            <div className="sc" ref={sc} tabIndex={0} role="group" aria-label="Selected projects. Use the left and right arrow keys to turn the wheel.">{list.map((q, i) => <div key={i} className="c" style={{ "--t": q.tint || "#DDE0EE" }}><img src={at(src(q.image), 1024)} alt={q.name} draggable={false} loading={i < 3 || i > n - 3 ? "eager" : "lazy"} />{play === i && src(q.film) ? <video src={src(q.film)} muted loop playsInline autoPlay onPlaying={(e) => (e.currentTarget.dataset.go = "true")} /> : null}</div>)}</div>
+            <div className="sc" ref={sc} tabIndex={0} role="group" aria-label="Selected projects. Use the left and right arrow keys to turn the wheel.">{list.map((q, i) => <div key={i} className="c" style={{ "--t": q.tint || "#DDE0EE", "--r": (play === i && shape["f" + i]) || shape[i] || 1.6 }}><img src={at(src(q.image), 1024)} alt={q.name} draggable={false} loading={i < 3 || i > n - 3 ? "eager" : "lazy"} ref={(e) => measure(i, e)} onLoad={(e) => measure(i, e.currentTarget)} />{play === i && src(q.film) ? <video src={src(q.film)} muted loop playsInline autoPlay onLoadedMetadata={(e) => { const v = e.currentTarget, z = v.videoWidth / v.videoHeight; if (z) setShape((o) => (o["f" + i] === z ? o : { ...o, ["f" + i]: z })) }} onPlaying={(e) => (e.currentTarget.dataset.go = "true")} /> : null}</div>)}</div>
             <div className="cp"><span className="kd">{p.kind}</span><div className="mid"><div key={top}><a className="nm" href={p.link || undefined} {...(/^https?:/.test(p.link || "") ? { target: "_blank", rel: "noopener" } : {})}>{p.name}</a><span className="li">{p.line}</span></div></div><div className="ar"><button type="button" aria-label="Previous project" onClick={() => api.current.go(-1)}><Arrow flip /></button><button type="button" aria-label="Next project" onClick={() => api.current.go(1)}><Arrow /></button></div></div>
         </div>
     )
