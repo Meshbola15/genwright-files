@@ -6,7 +6,7 @@ import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 // The font picked in the panel, or the site's own two. Sizes stay with the component.
 const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
-const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal Book","PP Neue Montreal Regular","PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
 const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 const LOOK = `.gwt1 .gwy label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gwt1 .gwy .q{justify-content:flex-start}.gwt1 .gwy,.gwt1 .gwy *{font-weight:400!important}.gwt1 .gwy output{letter-spacing:-.075em;font-size:clamp(34px,5.6cqw,86px)}`
 const IDEAS = {

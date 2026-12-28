@@ -7,7 +7,7 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 import * as THREE from "https://esm.sh/three@0.159.0"
 // The font picked in the panel, or the site's own two. Sizes stay with the component.
 const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
-const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal Book","PP Neue Montreal Regular","PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
 const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 
 const onCanvas = () => RenderTarget.current() === RenderTarget.canvas
