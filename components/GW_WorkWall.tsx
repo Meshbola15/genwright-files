@@ -20,14 +20,14 @@ const CSS = `${presets({ h4: ".gww .cap b,.gww .side", b4: ".gww .cap p" })}.gww
 .gww .p{position:relative;flex:none;display:block;width:var(--c);height:100%;overflow:hidden;border-radius:16px;background:var(--t);color:var(--i);text-decoration:none;cursor:pointer;transition:width .8s var(--e),height .7s var(--e)}
 .gww .p[data-on=true]{width:var(--a)}
 .gww .pic{position:absolute;top:0;left:50%;width:var(--a);height:var(--m);margin-left:calc(var(--a)/-2);overflow:hidden;clip-path:inset(0 0 54% 0);transition:clip-path .8s var(--e)}.gww .p[data-on=true] .pic{clip-path:inset(0)}
-.gww .pic>*{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;display:block;transform:translate3d(calc(var(--x,0)*-1.4%),calc(var(--y,0)*-1.4%),0) scale(1.1);transition:transform .9s var(--e),opacity .5s}.gww .p[data-on=true] .pic>*{transform:translate3d(calc(var(--x,0)*-1.4%),calc(var(--y,0)*-1.4%),0)}
+.gww .pic>*{position:absolute;left:50%;top:50%;width:min(calc(var(--a) - 45px),calc((var(--m) - 28px)*var(--r)));height:auto;aspect-ratio:var(--r);border-radius:9px;object-fit:cover;display:block;transform:translate(-50%,-50%) scale(1.22);transition:transform .9s var(--e),opacity .5s}.gww .p[data-on=true] .pic>*{transform:translate(calc(-50% + var(--x,0)*-3px),calc(-50% + var(--y,0)*-3px))}
 .gww .side{position:absolute;left:50%;bottom:22px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;transition:opacity .3s .25s}.gww .side small{display:none}.gww .p[data-on=true] .side{opacity:0;transition-delay:0s}
 .gww .cap{position:absolute;left:50%;bottom:0;width:var(--a);height:140px;margin-left:calc(var(--a)/-2);padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:28px;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .5s var(--e)}.gww .p[data-on=true] .cap{opacity:1;transform:none;transition:opacity .45s .28s,transform .7s .28s var(--e)}
 .gww .cap b{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;font-weight:400}.gww .cap p{margin:9px 0 0;max-width:33em;opacity:.95;text-wrap:pretty}
 .gww .go{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid currentColor;transition:background .3s,color .3s}.gww .p:hover .go{background:var(--i);color:var(--t)}
 .gww .cap small{padding:7px 12px;border:1px solid currentColor;border-radius:99px;font-size:14px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .gww .wall[data-wait=true] .p{clip-path:inset(100% 0 0 0 round 16px)}.gww .wall[data-wait=false][data-run=true] .p{animation:gwwUp .85s var(--e) both;animation-delay:calc(var(--k)*65ms)}@keyframes gwwUp{from{clip-path:inset(100% 0 0 0 round 16px);transform:translateY(40px)}to{clip-path:inset(0 0 0 0 round 16px);transform:none}}
-@container(max-width:700px){.gww .tabs{width:calc(100% + 20px);max-width:none;margin-right:-20px;border-radius:99px 0 0 99px}.gww .wall{--g:8px;--m:66cqw;flex-direction:column;height:auto}.gww .p,.gww .p[data-on=true]{width:100%}.gww .p{height:74px}.gww .p[data-on=true]{height:calc(66cqw + 158px)}.gww .pic{left:0;margin:0;width:100cqw;clip-path:inset(0 0 100% 0)}
+@container(max-width:700px){.gww .tabs{width:calc(100% + 20px);max-width:none;margin-right:-20px;border-radius:99px 0 0 99px}.gww .wall{--g:8px;--m:66cqw;flex-direction:column;height:auto}.gww .p,.gww .p[data-on=true]{width:100%}.gww .p{height:74px}.gww .p[data-on=true]{height:calc(66cqw + 158px)}.gww .pic{left:0;margin:0;width:100cqw;clip-path:inset(0 0 100% 0)}.gww .pic>*{width:min(calc(100cqw - 28px),calc((66cqw - 18px)*var(--r)))}
 .gww .side{left:0;right:0;top:0;bottom:auto;height:74px;transform:none;writing-mode:horizontal-tb;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 18px}.gww .side small{display:block;font-size:14px;letter-spacing:-.01em;opacity:.8}.gww .cap{left:0;margin:0;width:100cqw;height:158px;padding:0 18px;gap:16px}.gww .cap small{padding:6px 10px;font-size:13px}.gww .go{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){.gww *{transition:none!important;animation:none!important}}`
 
@@ -38,7 +38,8 @@ const CSS = `${presets({ h4: ".gww .cap b,.gww .side", b4: ".gww .cap p" })}.gww
  */
 export default function GW_WorkWall({ projects = [], first = "Best of", max = 7, font, style }) {
     const list = projects || [], groups = [...(list.some((p) => p.best) ? [first] : []), ...new Set(list.map((p) => p.group).filter(Boolean))]
-    const [tab, setTab] = React.useState(groups[0]), [on, setOn] = React.useState(0), [wait, setWait] = React.useState(null), [near, setNear] = React.useState(false), [bar, setBar] = React.useState([5, 0])
+    const [tab, setTab] = React.useState(groups[0]), [on, setOn] = React.useState(0), [wait, setWait] = React.useState(null), [near, setNear] = React.useState(false), [bar, setBar] = React.useState([5, 0]), [shape, setShape] = React.useState({})
+    const see = (k, e) => { const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z) setShape((o) => (Math.abs((o[k] || 0) - z) < 0.004 ? o : { ...o, [k]: z })) }
     const wall = React.useRef(null), tabs = React.useRef(null), was = React.useRef(0), now = groups.includes(tab) ? tab : groups[0]
     const show = (now === first ? list.filter((p) => p.best) : list.filter((p) => p.group === now)).slice(0, max), n = show.length
     const wide = n > 2 ? "61.4cqw" : n === 2 ? "68cqw" : "100cqw", thin = n > 1 ? `calc((100cqw - ${wide} - ${n - 1}*var(--g))/${n - 1})` : "0px"
@@ -77,11 +78,11 @@ export default function GW_WorkWall({ projects = [], first = "Best of", max = 7,
                 {show.map((p, i) => {
                     const pic = src(p.image)
                     return (
-                        <a key={p.name + i} className="p" href={p.link || undefined} {...(/^https?:/.test(p.link || "") ? { target: "_blank", rel: "noopener" } : {})} data-on={i === on} style={{ "--t": p.tint || "#111", "--i": p.ink || "#fff", "--k": i }}
+                        <a key={p.name + i} className="p" href={p.link || undefined} {...(/^https?:/.test(p.link || "") ? { target: "_blank", rel: "noopener" } : {})} data-on={i === on} style={{ "--t": p.tint || "#111", "--i": p.ink || "#fff", "--k": i, "--r": shape[p.name] || 1.6 }}
                             aria-label={[p.name, p.kind, p.line].filter(Boolean).join(". ")} onPointerDown={() => { was.current = on }} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)} onPointerMove={lean} onFocus={() => setOn(i)}
                             onClick={(e) => { if (e.detail && was.current !== i) { e.preventDefault(); setOn(i); was.current = i } }}>
                             <span className="pic">
-                                {pic && <img src={at(pic, 1024)} srcSet={/framerusercontent/.test(pic) ? [1024, 2048].map((w) => at(pic, w) + " " + w + "w").join(", ") : undefined} sizes="(max-width:809px) 100vw, 62vw" alt="" loading="lazy" draggable={false} />}
+                                {pic && <img src={at(pic, 1024)} srcSet={/framerusercontent/.test(pic) ? [1024, 2048].map((w) => at(pic, w) + " " + w + "w").join(", ") : undefined} sizes="(max-width:809px) 100vw, 62vw" alt="" loading="lazy" draggable={false} ref={(e) => see(p.name, e)} onLoad={(e) => see(p.name, e.currentTarget)} />}
                                 {p.film && <video key={p.film} data-film={p.film} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" style={{ opacity: 0 }} onPlaying={(e) => { e.currentTarget.style.opacity = 1 }} />}
                             </span>
                             <span className="side"><span>{p.name}</span><small>{p.kind}</small></span>
