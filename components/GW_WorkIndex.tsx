@@ -26,7 +26,7 @@ const CSS = `.gwx{container-type:inline-size;color:#000}.gwx *{box-sizing:border
 // Rows of two and three by turns, never one picture alone at the end. Every picture in a row gets the same height and keeps its own shape.
 const rows = (n) => { const o = []; let left = n, two = true; while (left > 0) { let k = Math.min(left, two ? 2 : 3); if (left - k === 1 && left > 2) k = k === 2 ? 3 : 2; o.push(k); left -= k; two = k === 3 } return o }
 const pairs = (n) => { const o = []; for (let i = 0; i < n; i += 2) o.push(Math.min(2, n - i)); return o }
-const spread = (sizes, R) => { const o = []; let i = 0; sizes.forEach((k) => { const part = R.slice(i, i + k), sum = part.reduce((a, b) => a + b, 0); part.forEach(() => o.push([k, k === 1 ? Math.max(sum, 2.2) : sum])); i += k }); return o }
+const spread = (sizes, R, alone) => { const o = []; let i = 0; sizes.forEach((k) => { const part = R.slice(i, i + k), sum = part.reduce((a, b) => a + b, 0); part.forEach(() => o.push([k, k === 1 ? Math.max(sum, alone) : sum])); i += k }); return o }
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
  * @framerSupportedLayoutHeight auto
@@ -34,7 +34,7 @@ const spread = (sizes, R) => { const o = []; let i = 0; sizes.forEach((k) => { c
  */
 export default function GW_WorkIndex({ projects = [], all = "All", limit = 0, more = "Show all", style }) {
     const [tab, setTab] = React.useState(all), [view, setView] = React.useState("Pictures"), [bars, setBars] = React.useState([[5, 0], [5, 0]]), [hot, setHot] = React.useState(-1), [full, setFull] = React.useState(false)
-    const root = React.useRef(null), was = React.useRef(null), fl = React.useRef(null), list = projects || [], groups = [all, ...new Set(list.map((p) => p.group).filter(Boolean))], now = groups.includes(tab) ? tab : all, pool = now === all ? [...list.filter((p) => !p.above), ...list.filter((p) => p.above)] : list.filter((p) => p.group === now), short = now === all && limit > 0 && !full && view === "Pictures" && pool.length > limit, show = short ? pool.slice(0, limit) : pool, [shape, setShape] = React.useState({}), R = show.map((p) => shape[p.name] || 1.6), wide = spread(rows(show.length), R), mid = spread(pairs(show.length), R)
+    const root = React.useRef(null), was = React.useRef(null), fl = React.useRef(null), list = projects || [], groups = [all, ...new Set(list.map((p) => p.group).filter(Boolean))], now = groups.includes(tab) ? tab : all, pool = now === all ? [...list.filter((p) => !p.above), ...list.filter((p) => p.above)] : list.filter((p) => p.group === now), short = now === all && limit > 0 && !full && view === "Pictures" && pool.length > limit, show = short ? pool.slice(0, limit) : pool, [shape, setShape] = React.useState({}), R = show.map((p) => shape[p.name] || 1.6), wide = spread(rows(show.length), R, 2.2), mid = spread(pairs(show.length), R, 0)
     const measure = (k, e) => { const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z) setShape((o) => (Math.abs((o[k] || 0) - z) < 0.004 ? o : { ...o, [k]: z })) }
     const mark = () => { if (quiet()) return; was.current = new Map([...root.current.querySelectorAll("[data-id]")].map((e) => [e.dataset.id, e.getBoundingClientRect()])) }
     React.useLayoutEffect(() => {
