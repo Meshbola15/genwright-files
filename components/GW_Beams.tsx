@@ -65,6 +65,11 @@ const place = (list) => {
         return { p: b.a.clone().lerp(b.b, 0.5), q: new THREE.Quaternion().setFromRotationMatrix(M.makeBasis(X, Y, Z)), s: V(Math.max(0.05, len - 0.035), b.w, b.d) }
     })
 }
+const soft = () => {
+    const n = 5, h = 0.5 / n, g = new THREE.BoxGeometry(1, 1, 1, n, n, n).toNonIndexed(), P = g.attributes.position, M = g.attributes.normal, S = new Float32Array(P.count * 3), v = V()
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const z = [Math.sign(v.x), Math.sign(v.y), Math.sign(v.z)]; S.set(z, i * 3); v.set(v.x - z[0] * h, v.y - z[1] * h, v.z - z[2] * h).normalize(); M.setXYZ(i, v.x, v.y, v.z) }
+    g.setAttribute("sgn", new THREE.BufferAttribute(S, 3)); return g
+}
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), cut = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 function mount(el, root, o) {
     const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" })
@@ -73,12 +78,18 @@ function mount(el, root, o) {
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, 0.1, 80), room = new THREE.Scene(), lamp = (x, y, z, w, h, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m) }
     room.background = new THREE.Color(0.62, 0.62, 0.68); lamp(0, 9, 2, 12, 6, 5); lamp(-9, 2, 5, 3, 9, 3); lamp(9, 3, 3, 2, 8, 3.4); lamp(0, -8, 0, 14, 14, 0.25)
     const pm = new THREE.PMREMGenerator(gl), env = pm.fromScene(room, 0.03); scene.environment = env.texture
-    const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(-4, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 7; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 7, bottom: -7, near: 1, far: 30 }); scene.add(sun, new THREE.AmbientLight(0xffffff, 0.35))
-    const geo = new THREE.BoxGeometry(1, 1, 1), mat = new THREE.MeshPhysicalMaterial({ roughness: 0.34, metalness: 0.05, clearcoat: 0.55, clearcoatRoughness: 0.25, envMapIntensity: 0.62 }), mesh = new THREE.InstancedMesh(geo, mat, N)
+    const sun = new THREE.DirectionalLight(0xffffff, 1.9); sun.position.set(-4, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 7; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 7, bottom: -7, near: 1, far: 30 }); scene.add(sun, new THREE.AmbientLight(0xffffff, 0.2))
+    const geo = soft(), mat = new THREE.MeshPhysicalMaterial({ roughness: 0.42, metalness: 0, clearcoat: 0.7, clearcoatRoughness: 0.18, envMapIntensity: 0.42 })
+    // Rounds every edge by the same amount, however long the beam is, and keeps the colours full
+    mat.onBeforeCompile = (x) => {
+        x.vertexShader = x.vertexShader.replace("#include <common>", "#include <common>\nattribute vec3 sgn;").replace("#include <beginnormal_vertex>", "vec3 bs = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); vec3 objectNormal = normal * bs;").replace("#include <begin_vertex>", "vec3 bz = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz)); float br = min(0.05, 0.3 * min(bz.x, min(bz.y, bz.z))); vec3 transformed = sgn * 0.5 + (normal - sgn) * br / bz;")
+        x.fragmentShader = x.fragmentShader.replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * 0.26;")
+    }
+    const mesh = new THREE.InstancedMesh(geo, mat, N)
     mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false
     const group = new THREE.Group(); group.add(mesh); scene.add(group)
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.13 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -2.75; floor.receiveShadow = true; scene.add(floor)
-    const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x) }, C = [o.main, o.main, o.main, o.dark, o.main, o.light, o.main].map((c) => new THREE.Color(c)), key = new THREE.Color(o.accent)
+    const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x) }, C = [o.main, o.main, o.main, o.main, o.dark, o.main, o.main, o.light].map((c) => new THREE.Color(c)), key = new THREE.Color(o.accent)
     for (let i = 0; i < N; i++) mesh.setColorAt(i, i ? C[Math.floor(rnd(i, 1) * C.length)] : key)
     const S = SHAPES.map((f) => place(f())), push = Array.from({ length: N }, () => V(0, 0, 0)), p = V(), q = new THREE.Quaternion(), e = new THREE.Euler(), t2 = new THREE.Quaternion(), s = V(), m = new THREE.Matrix4(), ray = new THREE.Raycaster(), wall = new THREE.Plane(), hit = V(), loc = V(), dir = V()
     const YAW = [-0.5, -0.42, -0.36, -0.52, -0.72], PITCH = [0.13, 0.1, 0.08, 0.2, 0.1]
@@ -122,11 +133,11 @@ function mount(el, root, o) {
  * @framerIntrinsicWidth 1440
  * @framerIntrinsicHeight 900
  */
-export default function GW_Beams({ main = "#0000F8", accent = "#F95523", dark = "#0B0B12", light = "#FAFAFF", style }) {
+export default function GW_Beams({ main = "#0000F8", accent = "#F95523", dark = "#00009C", light = "#C9CEFF", style }) {
     const root = React.useRef(null), stage = React.useRef(null), canvas = RenderTarget.current() === RenderTarget.canvas
     React.useEffect(() => {
         try { return mount(stage.current, root.current, { main, accent, dark, light, calm: canvas || matchMedia("(prefers-reduced-motion: reduce)").matches }) } catch (e) { console.warn("3D is not available here", e) }
     }, [main, accent, dark, light])
     return <div ref={root} style={{ ...style, width: "100%", height: "100%" }}><div ref={stage} role="img" aria-label="Blue beams that form a bridge, then code, a website, a dashboard and a wheel" style={{ position: "sticky", top: 0, width: "100%", height: canvas ? "min(100%, 900px)" : "100svh", overflow: "hidden" }} /></div>
 }
-addPropertyControls(GW_Beams, { main: { type: ControlType.Color, title: "Beams", defaultValue: "#0000F8" }, accent: { type: ControlType.Color, title: "Key beam", defaultValue: "#F95523" }, dark: { type: ControlType.Color, title: "Dark ones", defaultValue: "#0B0B12" }, light: { type: ControlType.Color, title: "Light ones", defaultValue: "#FAFAFF" } })
+addPropertyControls(GW_Beams, { main: { type: ControlType.Color, title: "Beams", defaultValue: "#0000F8" }, accent: { type: ControlType.Color, title: "Key beam", defaultValue: "#F95523" }, dark: { type: ControlType.Color, title: "Dark ones", defaultValue: "#00009C" }, light: { type: ControlType.Color, title: "Light ones", defaultValue: "#C9CEFF" } })
