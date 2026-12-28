@@ -28,7 +28,15 @@ const CSS = `${presets({ h4: ".gwr .nm", b4: ".gwr .li,.gwr .kd" })}
  * @framerIntrinsicWidth 1440
  */
 export default function GW_WorkRing({ projects = [], turn = 4.5, style }) {
-    const list = projects || [], n = list.length, sc = React.useRef(null), api = React.useRef({}), [top, setTop] = React.useState(0), [play, setPlay] = React.useState(-1), [shape, setShape] = React.useState({}), p = list[top] || {}
+    const list = projects || [], n = list.length, sc = React.useRef(null), api = React.useRef({}), [top, setTop] = React.useState(0), [play, setPlay] = React.useState(-1), [shape, setShape] = React.useState({}), [first, setFirst] = React.useState(false), [films, setFilms] = React.useState(false), p = list[top] || {}
+    // The front picture loads first, then the others, then the films. Slow connections keep the pictures.
+    React.useEffect(() => { const t = setTimeout(() => setFirst(true), 4000); return () => clearTimeout(t) }, [])
+    React.useEffect(() => {
+        const c = navigator.connection || {}; if (!first || c.saveData || /2g|3g/.test(c.effectiveType || "")) return
+        let t = 0; const go = () => { t = setTimeout(() => setFilms(true), 900) }
+        if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true })
+        return () => { clearTimeout(t); removeEventListener("load", go) }
+    }, [first])
     React.useEffect(() => {
         const el = sc.current; if (!el || !n) return
         const cards = [...el.children], calm = still()
@@ -66,11 +74,11 @@ export default function GW_WorkRing({ projects = [], turn = 4.5, style }) {
         el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); el.addEventListener("keydown", key); el.addEventListener("pointerenter", enter); el.addEventListener("pointerleave", leave)
         return () => { alive = false; cancelAnimationFrame(raf); eye.disconnect(); size.disconnect(); el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.removeEventListener("keydown", key); el.removeEventListener("pointerenter", enter); el.removeEventListener("pointerleave", leave) }
     }, [n, turn])
-    const measure = (i, e) => { const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z) setShape((o) => (o[i] === z ? o : { ...o, [i]: z })) }
+    const measure = (i, e) => { if (!i && e && e.complete && e.naturalWidth && !first) setTimeout(() => setFirst(true), 0); const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z) setShape((o) => (o[i] === z ? o : { ...o, [i]: z })) }
     const Arrow = ({ flip }) => <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" style={flip ? { transform: "scaleX(-1)" } : undefined}><path d="M1 9h15M10 3l6 6-6 6" /></svg>
     return (
         <div className="gwr" style={{ ...style, width: "100%" }}><style>{CSS}</style>
-            <div className="sc" ref={sc} tabIndex={0} role="group" aria-label="Selected projects. Use the left and right arrow keys to turn the wheel.">{list.map((q, i) => <div key={i} className="c" style={{ "--t": q.tint || "#DDE0EE", "--r": (play === i && shape["f" + i]) || shape[i] || 1.6 }}><img srcSet={/framerusercontent/.test(src(q.image)) ? [1024, 2048].map((w) => at(src(q.image), w) + " " + w + "w").join(", ") : undefined} sizes="(max-width: 809px) 92vw, 48vw" src={at(src(q.image), 1024)} alt={q.name} draggable={false} loading={i < 3 || i > n - 3 ? "eager" : "lazy"} ref={(e) => measure(i, e)} onLoad={(e) => measure(i, e.currentTarget)} />{play === i && src(q.film) ? <video src={src(q.film)} muted loop playsInline autoPlay onLoadedMetadata={(e) => { const v = e.currentTarget, z = v.videoWidth / v.videoHeight; if (z) setShape((o) => (o["f" + i] === z ? o : { ...o, ["f" + i]: z })) }} onPlaying={(e) => (e.currentTarget.dataset.go = "true")} /> : null}</div>)}</div>
+            <div className="sc" ref={sc} tabIndex={0} role="group" aria-label="Selected projects. Use the left and right arrow keys to turn the wheel.">{list.map((q, i) => <div key={i} className="c" style={{ "--t": q.tint || "#DDE0EE", "--r": (play === i && shape["f" + i]) || shape[i] || 1.6 }}><img fetchpriority={i ? "low" : "high"} srcSet={i && !first ? undefined : /framerusercontent/.test(src(q.image)) ? [1024, 2048].map((w) => at(src(q.image), w) + " " + w + "w").join(", ") : undefined} sizes="(max-width: 809px) 62vw, 48vw" src={i && !first ? undefined : at(src(q.image), 1024)} alt={q.name} draggable={false} loading={i ? "lazy" : "eager"} ref={(e) => measure(i, e)} onLoad={(e) => { measure(i, e.currentTarget); if (!i) setFirst(true) }} />{play === i && films && src(q.film) ? <video src={src(q.film)} muted loop playsInline autoPlay onLoadedMetadata={(e) => { const v = e.currentTarget, z = v.videoWidth / v.videoHeight; if (z) setShape((o) => (o["f" + i] === z ? o : { ...o, ["f" + i]: z })) }} onPlaying={(e) => (e.currentTarget.dataset.go = "true")} /> : null}</div>)}</div>
             <div className="cp"><span className="kd">{p.kind}</span><div className="mid"><div key={top}><a className="nm" href={p.link || undefined} {...(/^https?:/.test(p.link || "") ? { target: "_blank", rel: "noopener" } : {})}>{p.name}</a><span className="li">{p.line}</span></div></div><div className="ar"><button type="button" aria-label="Previous project" onClick={() => api.current.go(-1)}><Arrow flip /></button><button type="button" aria-label="Next project" onClick={() => api.current.go(1)}><Arrow /></button></div></div>
         </div>
     )
