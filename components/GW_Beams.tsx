@@ -105,8 +105,8 @@ function mount(el, root, o) {
         lx += (mx - lx) * Math.min(1, dt * 4); ly += (my - ly) * Math.min(1, dt * 4)
         const mix = ease(cut((f - 0.2) / 0.6)), y = YAW[k] + (YAW[k + 1] - YAW[k]) * mix, x = PITCH[k] + (PITCH[k + 1] - PITCH[k]) * mix
         group.rotation.set(x + ly * 0.1, y + lx * 0.28 + (o.calm ? 0 : Math.sin(now / 4200) * 0.045), 0)
-        const need = tall ? 9.6 / (W / H) : Math.max(8.1, 13.4 / (W / H)), dist = need / 2 / Math.tan((cam.fov * Math.PI) / 360), hero = 1 - cut(-root.getBoundingClientRect().top / H)
-        cam.position.set(0, 0.9, dist); cam.lookAt(0, 0, 0); group.position.set(tall ? 0 : 1.9 - hero * 0.4, tall ? need * 0.13 : -hero * 0.55, 0); floor.position.y = group.position.y - 2.95
+        const need = tall ? 11 / (W / H) : Math.max(8.3, 14 / (W / H)), dist = need / 2 / Math.tan((cam.fov * Math.PI) / 360), hero = 1 - cut(-root.getBoundingClientRect().top / H)
+        cam.position.set(0, 0.9, dist); cam.lookAt(0, 0, 0); group.position.set(tall ? 0 : 1.75 - hero * 0.75, tall ? need * 0.12 : -hero * 0.5, 0); floor.position.y = group.position.y - 2.95
         cam.updateMatrixWorld(); group.updateMatrixWorld()
         if (live) { ray.setFromCamera({ x: mx, y: -my }, cam); dir.copy(cam.position).normalize(); wall.setFromNormalAndCoplanarPoint(dir, group.position); live = !!ray.ray.intersectPlane(wall, hit); group.worldToLocal(loc.copy(hit)) }
         roll += dt * 0.35 * cut(seen - 3.2)
