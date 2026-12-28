@@ -37,7 +37,7 @@ export default function GW_Footer({ title = "What does your business need next?"
         const r = root.current, b = fx.current; if (!fixed || onCanvas()) return
         for (let e = r.parentElement; e && e !== document.body; e = e.parentElement) { const m = getComputedStyle(e); if (m.transform !== "none" || m.filter !== "none" || m.perspective !== "none" || /transform|filter/.test(m.willChange) || /paint|layout|strict|content/.test(m.contain)) return }
         r.dataset.reveal = "true"
-        const pin = () => { const q = r.getBoundingClientRect(), v = String(q.top > 0 && q.bottom > innerHeight + 1); if (r.dataset.pin !== v) r.dataset.pin = v }, size = () => { r.style.height = b.offsetHeight + "px"; pin() }
+        const pin = () => { const q = r.getBoundingClientRect(), v = String(q.top > 0 && q.top < innerHeight * 1.6 && q.bottom > innerHeight + 1); if (r.dataset.pin !== v) r.dataset.pin = v }, size = () => { r.style.height = b.offsetHeight + "px"; pin() }
         size(); const o = new ResizeObserver(size); o.observe(b); addEventListener("scroll", pin, { passive: true }); addEventListener("resize", size)
         return () => { o.disconnect(); removeEventListener("scroll", pin); removeEventListener("resize", size); delete r.dataset.reveal; delete r.dataset.pin; r.style.height = "" }
     }, [fixed])
