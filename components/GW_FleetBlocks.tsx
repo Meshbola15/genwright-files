@@ -459,7 +459,7 @@ const DATA = {
  * @framerIntrinsicWidth 1200
  */
 export default function GW_FleetBlocks(props) {
-    const { height = 700, ink = "#000000", side = 60, font, style } = props
+    const { scene = 700, ink = "#000000", side = 60, font, style } = props
     const stage = React.useRef(null), live = React.useRef("place")
     const [view, setView] = React.useState("place")
     React.useEffect(() => {
@@ -478,13 +478,13 @@ export default function GW_FleetBlocks(props) {
                     <p style={{ margin: "14px 0 0" }}>{view === "service" ? "Taller blocks are closer to their next service." : "Point at a block to see which machine it is."}</p>
                 </div>
             </div>
-            <div ref={stage} style={{ position: "relative", height: height + 150, marginTop: -150 }} />
+            <div ref={stage} style={{ position: "relative", height: scene + 150, marginTop: -150 }} />
         </div>
     )
 }
 
 addPropertyControls(GW_FleetBlocks, {
-    height: { type: ControlType.Number, title: "Scene height", min: 420, max: 1000, step: 10, defaultValue: 700 },
+    scene: { type: ControlType.Number, title: "Scene height", min: 420, max: 1000, step: 10, defaultValue: 700 },
     side: { type: ControlType.Number, title: "Side padding", min: 0, max: 200, defaultValue: 60 },
     ink: { type: ControlType.Color, title: "Text", defaultValue: "#000000" },
     font: { type: ControlType.Font, title: "Font" },
