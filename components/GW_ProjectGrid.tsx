@@ -4,8 +4,12 @@
    In Framer: Assets > Code > New component, paste this whole file, save, then drag it onto the page. */
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
+// The font picked in the panel, or the site's own two. Sizes stay with the component.
+const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 const onCanvas = () => RenderTarget.current() === RenderTarget.canvas
-const SANS = '"Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const SANS = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
 /* Plays while it is on screen, rests on the sharp still, then starts again. Stays still for visitors who have Reduce Motion on. */
 function Film({ video, large, still, hold = 2.6, end = true, alt, radius = 16, play = true }) {
     const box = React.useRef(null), [rest, setRest] = React.useState(true)
@@ -151,7 +155,7 @@ export default function GW_ProjectGrid({ projects = PROJECTS, files = "", base =
     const list = projects.filter((p, i) => (only === "All" ? !(feature && i === 0) : p.group === only))
     const film = (p, radius) => <Film video={files && slash(files) + "rec/" + p.slug + ".mp4"} large={files && slash(files) + "rec/" + p.slug + "-2x.mp4"} still={files && slash(files) + "img/" + p.slug + "-tile.webp"} end={p.rest !== false} hold={hold} play={play} radius={radius} alt={p.name + " opening"} />
     return (
-        <div className="gwp" style={{ ...style, width: "100%", ...font }}>
+        <div className="gwp" style={{ ...style, width: "100%", ...face(font) }}>
             <style>{CSS}</style>
             {big && <a className="big" href={slash(base) + big.slug}>{film(big, 0)}<div><b>{big.name}</b><i>View case study</i></div></a>}
             <div className="pk" role="group" aria-label="Filter projects">{groups.map((g) => <button key={g} aria-pressed={only === g} onClick={() => setOnly(g)}>{g} {g === "All" ? projects.length : projects.filter((p) => p.group === g).length}</button>)}<button className="hush" aria-pressed={!play} onClick={() => setPlay(!play)}>{play ? "Pause recordings" : "Play recordings"}</button></div>
@@ -166,5 +170,5 @@ addPropertyControls(GW_ProjectGrid, {
     feature: { type: ControlType.Boolean, title: "First one large", defaultValue: true },
     hold: { type: ControlType.Number, title: "Rest for", min: 0, max: 10, step: 0.1, unit: "s", defaultValue: 2.6 },
     projects: { type: ControlType.Array, title: "Projects", defaultValue: PROJECTS, maxCount: 40, control: { type: ControlType.Object, controls: { slug: { type: ControlType.String }, name: { type: ControlType.String }, group: { type: ControlType.String }, line: { type: ControlType.String, displayTextArea: true }, rest: { type: ControlType.Boolean, title: "Rest on still", defaultValue: true } } } },
-    font: { type: ControlType.Font, title: "Font", controls: "extended" },
+    font: { type: ControlType.Font, title: "Font" },
 })

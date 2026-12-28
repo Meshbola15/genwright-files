@@ -5,6 +5,10 @@
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 import * as THREE from "https://esm.sh/three@0.159.0"
+// The font picked in the panel, or the site's own two. Sizes stay with the component.
+const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 
 const onCanvas = () => RenderTarget.current() === RenderTarget.canvas
 const src = (img) => (img && img.src) || img || ""
@@ -462,7 +466,7 @@ export default function GW_FleetBlocks(props) {
         try { return mountFleet(THREE, stage.current, { ...DATA, ink, view: () => live.current, tall: () => live.current === "service" }) } catch (e) { console.warn("3D skipped", e) }
     }, [ink])
     const keys = [...new Map(DATA.units.map((u) => [u.status, u.color]))]
-    const words = { fontSize: 17, lineHeight: 1.2, letterSpacing: "-0.04em", ...font }
+    const words = { fontSize: 17, lineHeight: 1.2, letterSpacing: "-0.04em", ...face(font) }
     return (
         <div style={{ ...style, position: "relative", width: "100%", color: ink, ...words }}>
             <div style={{ position: "relative", zIndex: 1, display: "flex", flexWrap: "wrap", gap: "20px 60px", justifyContent: "space-between", padding: `0 ${side}px`, pointerEvents: "none" }}>
@@ -483,7 +487,7 @@ addPropertyControls(GW_FleetBlocks, {
     height: { type: ControlType.Number, title: "Scene height", min: 420, max: 1000, step: 10, defaultValue: 700 },
     side: { type: ControlType.Number, title: "Side padding", min: 0, max: 200, defaultValue: 60 },
     ink: { type: ControlType.Color, title: "Text", defaultValue: "#000000" },
-    font: { type: ControlType.Font, title: "Font", controls: "extended" },
+    font: { type: ControlType.Font, title: "Font" },
 })
 
 function gwKit(THREE) {

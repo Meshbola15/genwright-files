@@ -4,6 +4,10 @@
    In Framer: Assets > Code > New component, paste this whole file, save, then drag it onto the page. */
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
+// The font picked in the panel, or the site's own two. Sizes stay with the component.
+const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 
 const ITEMS = [
     { title: "Scheduling & dispatch", text: "Jobs, people and vehicles on one board. Move something and everyone affected sees the new plan." },
@@ -21,12 +25,12 @@ const ITEMS = [
 export default function GW_SystemModules({ items = ITEMS, font, style }) {
     const box = React.useRef(null)
     React.useEffect(() => mountStage(box.current, { items: ITEMS.map((d, i) => [(items[i] || d).title, (items[i] || d).text]) }), [JSON.stringify(items)])
-    return <div ref={box} style={{ ...style, width: "100%", ...font }} />
+    return <div ref={box} style={{ ...style, width: "100%", ...face(font) }} />
 }
 
 addPropertyControls(GW_SystemModules, {
     items: { type: ControlType.Array, title: "Items (keep the order)", maxCount: 5, defaultValue: ITEMS, control: { type: ControlType.Object, controls: { title: { type: ControlType.String }, text: { type: ControlType.String, displayTextArea: true } } } },
-    font: { type: ControlType.Font, title: "Font", controls: "extended" },
+    font: { type: ControlType.Font, title: "Font" },
 })
 
 function mountStage(el, o) {

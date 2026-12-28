@@ -4,6 +4,10 @@
    In Framer: Assets > Code > New component, paste this whole file, save, then drag it onto the page. */
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
+// The font picked in the panel, or the site's own two. Sizes stay with the component.
+const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 const onCanvas = () => RenderTarget.current() === RenderTarget.canvas
 const src = (f) => (!f ? "" : typeof f === "string" ? f : f.src || f.url || "")
 const small = (u) => (u || "").replace(/-2x\.mp4$/, ".mp4")
@@ -41,7 +45,7 @@ function useTilt(deg) {
     }, [deg])
     return ref
 }
-const SANS = '"Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const SANS = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
 const CSS = `.gwr{container-type:inline-size;font-family:${SANS};letter-spacing:-.02em;color:#000}.gwr>div{display:grid;gap:clamp(70px,8.5cqw,140px)}.gwr figure{margin:0}.gwr figcaption{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px 60px;align-items:end;margin:0 0 clamp(20px,2.4cqw,36px)}
 .gwr h3{margin:0;font-weight:400;font-size:clamp(34px,4.6cqw,65px);line-height:1;letter-spacing:-.072em;text-wrap:balance}.gwr p{margin:0;font-size:18px;line-height:1.35;max-width:26em;color:#272727}.gwr img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 @container(max-width:860px){.gwr figcaption{grid-template-columns:minmax(0,1fr)}}`
@@ -57,7 +61,7 @@ function Step({ title, text, image, clip, tilt, radius }) {
  */
 export default function GW_ScreenReel(props) {
     const { tilt = 16, radius = 16, font, style } = props, steps = [1, 2, 3, 4, 5, 6].map((n) => ({ title: props["title" + n], text: props["text" + n], image: props["image" + n], clip: props["clip" + n] })).filter((s) => src(s.image))
-    return <div className="gwr" style={{ ...style, width: "100%", overflowX: "clip", ...font }}><style>{CSS}</style><div>{steps.length ? steps.map((s, i) => <Step key={i} {...s} tilt={tilt} radius={radius} />) : <p style={{ padding: 30 }}>Add an image and a title for each step in the panel on the right.</p>}</div></div>
+    return <div className="gwr" style={{ ...style, width: "100%", overflowX: "clip", ...face(font) }}><style>{CSS}</style><div>{steps.length ? steps.map((s, i) => <Step key={i} {...s} tilt={tilt} radius={radius} />) : <p style={{ padding: 30 }}>Add an image and a title for each step in the panel on the right.</p>}</div></div>
 }
 
 addPropertyControls(GW_ScreenReel, {
@@ -87,5 +91,5 @@ addPropertyControls(GW_ScreenReel, {
     clip6: { type: ControlType.String, title: "Recording 6", placeholder: "https://…/rec/runout-deck.mp4" },
     tilt: { type: ControlType.Number, title: "Tilt", min: 0, max: 40, defaultValue: 16 },
     radius: { type: ControlType.Number, title: "Corners", min: 0, max: 40, defaultValue: 16 },
-    font: { type: ControlType.Font, title: "Font", controls: "extended" },
+    font: { type: ControlType.Font, title: "Font" },
 })

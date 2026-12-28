@@ -4,6 +4,10 @@
    In Framer: Assets > Code > New component, paste this whole file, save, then drag it onto the page. */
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
+// The font picked in the panel, or the site's own two. Sizes stay with the component.
+const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 const LOOK = `.gwt1 .gwy label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gwt1 .gwy .q{justify-content:flex-start}.gwt1 .gwy,.gwt1 .gwy *{font-weight:400!important}.gwt1 .gwy output{letter-spacing:-.075em;font-size:clamp(34px,5.6cqw,86px)}`
 const IDEAS = {
     "loomline": {"q":"How many ironers are running?","unit":"of 3","min":0,"max":3,"step":1,"val":2,"calc":v=>{const w=[1985,1625,1265,540][v];return{big:w>1000?`${w.toLocaleString('en')} kg waiting to be ironed`:'The queue clears by five',rows:[['Being ironed',v*230/700,v*230+' kg',false],['Waiting',w/2000,w.toLocaleString('en')+' kg',w>1000],['Out on time tonight',[.48,.63,.76,.94][v],['48','63','76','94'][v]+'%',v<3]]}}},
@@ -43,14 +47,14 @@ export default function GW_TryIt({ slug = "loomline", background, text, font, st
     const box = React.useRef(null), idea = IDEAS[slug]
     React.useEffect(() => (idea ? mountTry(box.current, { ...idea, bg: background, ink: text }) : undefined), [slug, background, text])
     if (!idea) return null
-    return <div style={{ ...style, width: "100%", background, borderRadius: 12, padding: "clamp(20px,4vw,64px)", boxSizing: "border-box", ...font }}><style>{LOOK}</style><div ref={box} className="gwt1" /></div>
+    return <div style={{ ...style, width: "100%", background, borderRadius: 12, padding: "clamp(20px,4vw,64px)", boxSizing: "border-box", ...face(font) }}><style>{LOOK}</style><div ref={box} className="gwt1" /></div>
 }
 
 addPropertyControls(GW_TryIt, {
     slug: { type: ControlType.String, title: "Slug", defaultValue: "loomline" },
     background: { type: ControlType.Color, title: "Background", defaultValue: "#CBD6FF" },
     text: { type: ControlType.Color, title: "Text", defaultValue: "#04123F" },
-    font: { type: ControlType.Font, title: "Font", controls: "extended" },
+    font: { type: ControlType.Font, title: "Font" },
 })
 
 function mountTry(el, o) {

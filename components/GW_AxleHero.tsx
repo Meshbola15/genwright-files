@@ -5,11 +5,15 @@
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 import * as THREE from "https://esm.sh/three@0.159.0"
+// The font picked in the panel, or the site's own two. Sizes stay with the component.
+const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 
 const onCanvas = () => RenderTarget.current() === RenderTarget.canvas
 const src = (img) => (img && img.src) || img || ""
-const SANS = '"Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
-const BTN = `.gwb{display:inline-flex;align-items:center;gap:13px;height:50px;padding:0 24px;border:1px solid currentColor;border-radius:99px;font:400 16px/1 ${SANS};letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;background:none;color:inherit;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .3s;text-decoration:none;box-sizing:border-box}
+const SANS = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BTN = `.gwb{display:inline-flex;align-items:center;gap:13px;height:50px;padding:0 24px;border:1px solid currentColor;border-radius:99px;font:400 16px/1 ${HEAD};letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;background:none;color:inherit;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:color .3s;text-decoration:none;box-sizing:border-box}
 .gwb::before{content:"";position:absolute;inset:-1px;background:#000;border-radius:99px;transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:-1}.gwb:hover{color:#fff}.gwb:hover::before{transform:none}.gwb svg{width:13px;height:13px}.gwb.i{width:50px;padding:0;justify-content:center}.gwb:focus-visible{outline:2px solid #F95523;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.gwb,.gwb::before{transition:none}}`
 const Ico = ({ d }) => <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={d} /></svg>
@@ -112,9 +116,9 @@ export default function GW_AxleHero(props) {
         } catch (e) { console.warn("3D skipped", e) }
         return () => { ro.disconnect(); api.current && api.current.end(); api.current = null }
     }, [url, auto, base, narrow, JSON.stringify(projects)])
-    const step = (k) => (api.current ? api.current.go(k) : setAt((at + k + projects.length) % projects.length)), head = { margin: 0, fontWeight: 400, fontFamily: SANS, ...titleFont }
+    const step = (k) => (api.current ? api.current.go(k) : setAt((at + k + projects.length) % projects.length)), head = { margin: 0, fontWeight: 400, fontFamily: SANS, ...face(titleFont) }
     return (
-        <section ref={box} style={{ ...style, position: "relative", width: "100%", height: "100%", minHeight: narrow ? 760 : 700, overflow: "hidden", isolation: "isolate", background, color: "#000", fontFamily: SANS, letterSpacing: "-0.02em", ...bodyFont }}>
+        <section ref={box} style={{ ...style, position: "relative", width: "100%", height: "100%", minHeight: narrow ? 760 : 700, overflow: "hidden", isolation: "isolate", background, color: "#000", fontFamily: SANS, letterSpacing: "-0.02em", ...face(bodyFont, BOOK) }}>
             <style>{BTN}</style>
             <div ref={stage} style={{ position: "absolute", inset: 0 }}>{!url && <Hint />}</div>
             <div ref={a} style={{ position: "relative", zIndex: 2, pointerEvents: "none", display: "grid", gridTemplateColumns: narrow ? "minmax(0,1fr)" : "minmax(0,2.35fr) minmax(0,1fr)", gap: narrow ? 16 : "20px 50px", alignItems: "end", maxWidth: "max(1560px, 86vw)", margin: "0 auto", boxSizing: "border-box", padding: `${narrow ? 92 : top}px ${narrow ? 18 : side}px 0` }}>

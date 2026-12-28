@@ -4,6 +4,10 @@
    In Framer: Assets > Code > New component, paste this whole file, save, then drag it onto the page. */
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
+// The font picked in the panel, or the site's own two. Sizes stay with the component.
+const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
@@ -13,14 +17,14 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 export default function GW_CostCalculator({ email, book, currency, font, style }) {
     const box = React.useRef(null)
     React.useEffect(() => mountCost(box.current, { email, book, currency }), [email, book, currency])
-    return <div ref={box} style={{ ...style, width: "100%", ...font }} />
+    return <div ref={box} style={{ ...style, width: "100%", ...face(font) }} />
 }
 
 addPropertyControls(GW_CostCalculator, {
     currency: { type: ControlType.Enum, title: "Starts in", options: ["£", "€", "$"], defaultValue: "£" },
     email: { type: ControlType.String, title: "Email goes to", defaultValue: "hello@genwright.studio" },
     book: { type: ControlType.String, title: "Booking link", defaultValue: "https://cal.com/genwright/15min-intro-call" },
-    font: { type: ControlType.Font, title: "Font", controls: "extended" },
+    font: { type: ControlType.Font, title: "Font" },
 })
 
 /* To change the starting figures, edit the first number in each list in F.
@@ -34,7 +38,7 @@ function mountCost(el, o) {
   const field = (k, label, money) => `<div class="f"><label for="gwc-${k}">${label}</label><div class="r"><input type="range" min="0" max="1000" data-r="${k}" aria-hidden="true" tabindex="-1"><span class="n">${money ? '<i class="cu"></i>' : ''}<input id="gwc-${k}" data-n="${k}" type="number" inputmode="decimal" min="0" step="any"></span></div></div>`;
   const row = (id, t, d, f) => `<section class="g"><div class="h"><h3>${t}</h3><b data-s="${id}"></b></div><p>${d}</p><div class="fs">${f}</div></section>`;
   el.innerHTML = `<style>
-.gwc{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(30px,5vw,84px);align-items:start;font-family:"Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif;font-weight:400;letter-spacing:-.035em;color:#000;font-size:18px;line-height:1.3}
+.gwc{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(30px,5vw,84px);align-items:start;font-weight:400;letter-spacing:-.035em;color:#000;font-size:18px;line-height:1.3}
 .gwc *{box-sizing:border-box;min-width:0}.gwc h3,.gwc p{margin:0;font-weight:400}
 .gwc .cu3{display:flex;gap:8px;margin-bottom:26px}.gwc .cu3 button{width:46px;height:46px;border-radius:50%;border:1px solid #000;background:none;color:#000;font:inherit;cursor:pointer;transition:.2s}.gwc .cu3 button:hover{background:#0000001a}.gwc .cu3 button[aria-pressed=true]{background:#000;color:#fff}
 .gwc .g{border-top:1px solid rgba(39,39,39,.22);padding:26px 0 34px}.gwc .g:last-of-type{border-bottom:1px solid rgba(39,39,39,.22)}
@@ -47,7 +51,7 @@ function mountCost(el, o) {
 .gwc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:8px;border:0;background:var(--ln,#0000F8);transition:transform .15s}.gwc input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:8px;border:0;background:var(--ln,#0000F8)}.gwc input[type=range]:active::-webkit-slider-thumb{transform:scale(1.18) rotate(8deg)}.gwc input[type=range]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:8px}
 .gwc .bill{position:sticky;top:96px;background:#F95523;border-radius:12px;padding:clamp(20px,2.2vw,32px);--ln:#000;--bk:rgba(0,0,0,.25)}
 .gwc .big{font-size:clamp(58px,7.4vw,116px);line-height:.9;letter-spacing:-.085em;margin:12px 0 14px -.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gwc .sum{max-width:27em;min-height:2.6em}.gwc svg{display:block;width:100%;height:auto;margin:22px 0 6px;overflow:visible}.gwc svg text{font:400 15px "Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif;letter-spacing:-.03em}
+.gwc .sum{max-width:27em;min-height:2.6em}.gwc svg{display:block;width:100%;height:auto;margin:22px 0 6px;overflow:visible}.gwc svg text{font:400 15px "Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif;letter-spacing:-.03em}
 .gwc .cut{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 14px;border-top:1px solid rgba(0,0,0,.35);padding-top:16px;margin-top:16px}.gwc .cut input{grid-column:1/-1}.gwc .cut b{font-weight:400;font-variant-numeric:tabular-nums;font-size:24px}
 .gwc .win{font-size:clamp(20px,1.75vw,25px);line-height:1.15;letter-spacing:-.05em;min-height:3.45em}
 .gwc .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.gwc .go a{display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:99px;border:1px solid #000;font-size:16px;letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;color:#000;white-space:nowrap;transition:.25s}.gwc .go a:first-child,.gwc .go a:hover{background:#000;color:#fff}.gwc .go a:first-child:hover{background:#FAFAFF;color:#000;border-color:#FAFAFF}.gwc .go a:focus-visible{outline:2px solid #000;outline-offset:3px}

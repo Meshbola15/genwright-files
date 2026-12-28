@@ -5,6 +5,10 @@
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 import * as THREE from "https://esm.sh/three@0.159.0"
+// The font picked in the panel, or the site's own two. Sizes stay with the component.
+const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 
 const onCanvas = () => RenderTarget.current() === RenderTarget.canvas
 const src = (img) => (img && img.src) || img || ""
@@ -46,10 +50,10 @@ export default function GW_LayerStack(props) {
             <div style={{ borderBottom: line }}>
                 {layers.map((l, i) => (
                     <div key={i} style={{ borderTop: line }}>
-                        <button id={id + i} aria-expanded={on === i} onClick={() => pick(i)} style={{ all: "unset", boxSizing: "border-box", width: "100%", cursor: "pointer", padding: "20px 0", fontSize: 34, lineHeight: 1, letterSpacing: "-0.06em", ...headingFont, color: on === i ? "#fff" : "#8D8D98", transition: "color .25s" }}>{l.title}</button>
+                        <button id={id + i} aria-expanded={on === i} onClick={() => pick(i)} style={{ all: "unset", boxSizing: "border-box", width: "100%", cursor: "pointer", padding: "20px 0", fontSize: 34, lineHeight: 1, letterSpacing: "-0.06em", ...face(headingFont), color: on === i ? "#fff" : "#8D8D98", transition: "color .25s" }}>{l.title}</button>
                         <div role="region" aria-labelledby={id + i} style={{ display: "grid", gridTemplateRows: on === i ? "1fr" : "0fr", transition: "grid-template-rows .5s cubic-bezier(.2,.8,.2,1)" }}>
                             <div style={{ overflow: "hidden", minWidth: 0 }}>
-                                <p style={{ margin: 0, maxWidth: "30em", fontSize: 18, lineHeight: 1.35, letterSpacing: "-0.02em", ...bodyFont, color: "rgba(255,255,255,.8)" }}>{l.text}</p>
+                                <p style={{ margin: 0, maxWidth: "30em", fontSize: 18, lineHeight: 1.35, letterSpacing: "-0.02em", ...face(bodyFont, BOOK), color: "rgba(255,255,255,.8)" }}>{l.text}</p>
                                 <pre style={{ margin: "16px 0 26px", padding: "16px 18px", borderRadius: 10, background: "#141418", color: "#D6D6DE", font: '14px/1.65 "Fragment Mono", ui-monospace, Menlo, monospace', whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{l.code}</pre>
                             </div>
                         </div>
@@ -64,8 +68,8 @@ addPropertyControls(GW_LayerStack, {
     image: { type: ControlType.ResponsiveImage, title: "Top screen" },
     layers: { type: ControlType.Array, title: "Layers", maxCount: 4, defaultValue: LAYERS, control: { type: ControlType.Object, controls: { title: { type: ControlType.String }, text: { type: ControlType.String, displayTextArea: true }, code: { type: ControlType.String, displayTextArea: true } } } },
     colors: { type: ControlType.Array, title: "Colours", control: { type: ControlType.Color }, defaultValue: COLORS, maxCount: 4 },
-    headingFont: { type: ControlType.Font, title: "Heading", controls: "extended" },
-    bodyFont: { type: ControlType.Font, title: "Body", controls: "extended" },
+    headingFont: { type: ControlType.Font, title: "Heading" },
+    bodyFont: { type: ControlType.Font, title: "Body" },
 })
 
 function gwKit(THREE) {

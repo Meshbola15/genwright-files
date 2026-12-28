@@ -4,6 +4,10 @@
    In Framer: Assets > Code > New component, paste this whole file, save, then drag it onto the page. */
 import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
+// The font picked in the panel, or the site's own two. Sizes stay with the component.
+const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const BOOK = '"PP Neue Montreal","Inter Tight",Inter,Helvetica,Arial,sans-serif'
+const face = (f, d = HEAD) => ({ fontFamily: (f && f.fontFamily) || d })
 
 /**
  * @framerSupportedLayoutWidth any-prefer-fixed
@@ -13,10 +17,10 @@ import { addPropertyControls, ControlType, RenderTarget } from "framer"
 export default function GW_HireExtension({ font, style }) {
     const box = React.useRef(null)
     React.useEffect(() => mountExtend(box.current), [])
-    return <div ref={box} style={{ ...style, width: "100%", ...font }} />
+    return <div ref={box} style={{ ...style, width: "100%", ...face(font) }} />
 }
 
-addPropertyControls(GW_HireExtension, { font: { type: ControlType.Font, title: "Font", controls: "extended" } })
+addPropertyControls(GW_HireExtension, { font: { type: ControlType.Font, title: "Font" } })
 
 function mountExtend(el) {
   const FD = 15, N = 14, dow = ['Tu', 'We', 'Th', 'Fr', 'Sa', 'Su', 'Mo'];
