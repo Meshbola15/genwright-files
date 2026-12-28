@@ -5,10 +5,11 @@ import * as React from "react"
 import { addPropertyControls, ControlType } from "framer"
 const HEAD = '"Helvetica Neue Regular","Helvetica Neue","Inter Tight",Inter,Helvetica,Arial,sans-serif'
 const KINDS = [
-    { name: "Landing page", price: "Up to $2,000", text: "One page built around one offer.", points: ["Designed for desktop, tablet and phone", "Built and launched in Framer", "Analytics, basic SEO and testing", "Quicker than a full website"] },
-    { name: "Full website", price: "$5,000–$7,000", text: "All the pages your business needs, planned and written as one site.", points: ["Strategy, messaging and sitemap", "Design and development", "A CMS, so your team can edit it", "Usually four to six weeks"] },
-    { name: "Custom system", price: "After a call", text: "Software built around how your team works.", points: ["Customers, jobs, stock or invoices in one place", "Repeat work done for you", "A proposal with the price and the timing", "Usually longer than a website"] },
+    { name: "Landing page", price: "Up to $2,000", text: "One page built around one offer.", points: "Designed for desktop, tablet and phone\nBuilt and launched in Framer\nAnalytics, basic SEO and testing\nQuicker than a full website" },
+    { name: "Full website", price: "$5,000–$7,000", text: "All the pages your business needs, planned and written as one site.", points: "Strategy, messaging and sitemap\nDesign and development\nA CMS, so your team can edit it\nUsually four to six weeks" },
+    { name: "Custom system", price: "After a call", text: "Software built around how your team works.", points: "Customers, jobs, stock or invoices in one place\nRepeat work done for you\nA proposal with the price and the timing\nUsually longer than a website" },
 ]
+const lines = (p) => (Array.isArray(p) ? p : String(p || "").split("\n")).map((x) => x.trim()).filter(Boolean)
 const CSS = `.gwr{container-type:inline-size;font-family:${HEAD}}.gwr *{box-sizing:border-box}.gwr .in{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);background:#070707;color:#fff;border-radius:16px;overflow:hidden}
 .gwr .pick{display:flex;flex-direction:column;padding:14px;gap:6px;border-right:1px solid rgba(255,255,255,.14)}.gwr .pick button{position:relative;flex:1;min-height:104px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:20px;border:0;border-radius:9px;background:none;color:#fff;font:inherit;font-size:clamp(26px,2.9cqw,42px);line-height:1;letter-spacing:-.055em;text-align:left;cursor:pointer;transition:background .35s,color .35s}.gwr .pick button:hover{background:rgba(255,255,255,.08)}.gwr .pick button[aria-pressed=true]{background:#0000F8}.gwr .pick svg{flex:none;opacity:0;transform:translate(-10px,10px);transition:.45s cubic-bezier(.22,1,.36,1)}.gwr .pick button[aria-pressed=true] svg{opacity:1;transform:none}
 .gwr button:focus-visible,.gwr a:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -33,7 +34,7 @@ export default function GW_PriceRanges({ kinds = KINDS, start = 2, button = "Sta
                 <div className="pick" role="group" aria-label="Kind of project">{kinds.map((x, i) => <button key={i} type="button" aria-pressed={i === on} onClick={() => setOn(i)}>{x.name}<svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 16 16 2M5 2h11v11" /></svg></button>)}</div>
                 <div className="out" aria-live="polite">
                     <div className="num" key={on} role="text" aria-label={k.price}>{[...k.price].map((c, i) => (/\d/.test(c) ? <span key={i} className="dg" aria-hidden="true" style={{ "--k": i, "--d": +c }}>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => <i key={n}>{n}</i>)}</span> : <span key={i} aria-hidden="true" style={{ "--k": i }}>{c}</span>))}</div>
-                    <div key={"t" + on}><h3>{k.text}</h3><ul>{(k.points || []).map((p, i) => <li key={i} style={{ "--k": i }}>{p}</li>)}</ul></div>
+                    <div key={"t" + on}><h3>{k.text}</h3><ul>{lines(k.points).map((p, i) => <li key={i} style={{ "--k": i }}>{p}</li>)}</ul></div>
                     <div className="ft"><a className="go" href={link}>{button}<svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M2 16 16 2M5 2h11v11" /></svg></a><p>{note}</p></div>
                 </div>
             </div>
@@ -41,7 +42,7 @@ export default function GW_PriceRanges({ kinds = KINDS, start = 2, button = "Sta
     )
 }
 addPropertyControls(GW_PriceRanges, {
-    kinds: { type: ControlType.Array, title: "Projects", maxCount: 5, defaultValue: KINDS, control: { type: ControlType.Object, controls: { name: { type: ControlType.String }, price: { type: ControlType.String }, text: { type: ControlType.String, displayTextArea: true }, points: { type: ControlType.Array, maxCount: 6, control: { type: ControlType.String } } } } },
+    kinds: { type: ControlType.Array, title: "Projects", maxCount: 5, defaultValue: KINDS, control: { type: ControlType.Object, controls: { name: { type: ControlType.String }, price: { type: ControlType.String }, text: { type: ControlType.String, displayTextArea: true }, points: { type: ControlType.String, title: "Included, one per line", displayTextArea: true } } } },
     start: { type: ControlType.Number, title: "Open first", min: 1, max: 5, step: 1, defaultValue: 2 },
     button: { type: ControlType.String, title: "Button", defaultValue: "Start a project" },
     link: { type: ControlType.String, title: "Button link", defaultValue: "#form" },
