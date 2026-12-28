@@ -1,0 +1,407 @@
+{
+ "KKmAYzFkx": {
+  "slug": "gymix",
+  "Kind": "Product design",
+  "Client": "Gymix",
+  "Industry": "Fitness",
+  "Services": "Product strategy, interface design, dashboard design",
+  "meta": "A gym management system that puts members, memberships, payments, trainers and leads in one place. See the screens and the decisions behind them.",
+  "Background": "#C8F31D",
+  "Ink": "#0B0B0B",
+  "Cover": "Project Image 1",
+  "Summary": "One system for a gym’s members, memberships, payments, trainers and leads.",
+  "Problem": "Members, payments and leads sit in separate tools, so nobody sees the whole gym.",
+  "Made": "One dark, high-contrast system with nine sections, from the member list to the yearly report.",
+  "Gives": "The owner opens one page and knows who is active, what came in and what needs chasing.",
+  "ChallengeT": "Too much to track, and no time to read it.",
+  "Challenge": "A gym sells the same thing every month to hundreds of people. That means memberships that run out, cards that fail, trainers to schedule and enquiries waiting for a reply. Each one is simple. Together, they are hard to see. The system had to hold all of it and still make sense to someone standing at a busy front desk.",
+  "Points": [
+   "Show money and membership on the same page",
+   "Make failed payments impossible to miss",
+   "Work on a phone as well as the office screen"
+  ],
+  "Approach": "We started from the questions an owner asks every morning, then gave each one a large number and a place to click for more.",
+  "Steps": [
+   [
+    "https://raw.githubusercontent.com/Meshbola15/genwright-files/main/img/work/gymix-overview.jpg",
+    "The whole gym on one page",
+    "Total members, active memberships, revenue and memberships about to run out sit across the top. A switch moves between today, 7 days, 30 days and this year."
+   ],
+   [
+    "https://raw.githubusercontent.com/Meshbola15/genwright-files/main/img/work/gymix-payments.jpg",
+    "Payments that say what to do",
+    "Pending, failed and refunded money each get their own card, with a count beside it. Below, every transaction shows the member, method, date and invoice."
+   ],
+   [
+    "Project Image 3",
+    "Reports that fit in a pocket",
+    "Member growth, revenue growth and the strongest plan stack neatly on a phone. The export button stays near the top."
+   ]
+  ],
+  "Decisions": [
+   [
+    "Lime means look here",
+    "One bright colour on a black page. It marks the section you are in and the number that matters most."
+   ],
+   [
+    "Big numbers first",
+    "Each card leads with one large figure and a short line of context, so it reads from across the desk."
+   ],
+   [
+    "Detail one step away",
+    "Search and filters sit right above the table, so staff can go from a total to one member’s payment."
+   ]
+  ],
+  "OutcomeT": "One place to run the gym.",
+  "Outcome": "Gymix brings a gym’s daily questions onto one screen: who is active, what came in, what failed and whose membership is running out. The same design works at the front desk and on the owner’s phone.",
+  "Gains": [
+   "Expiring memberships show up before they lapse",
+   "Failed payments are counted and ready to retry",
+   "Reports can be exported from a phone"
+  ],
+  "Note": "The names and figures on these screens are sample data.",
+  "Next": "cYwCgsGsf"
+ },
+ "cYwCgsGsf": {
+  "slug": "dentia",
+  "Kind": "Product design",
+  "Client": "Dentia",
+  "Industry": "Dental care",
+  "Services": "Product strategy, interface design, dashboard design",
+  "meta": "A clinic system that shows booked chairs, waiting patients, treatment plans and unpaid bills on one calm page. See the screens and the decisions behind them.",
+  "Background": "#0A4FB8",
+  "Ink": "#FFFFFF",
+  "Cover": "Project Image 1",
+  "Summary": "A calm daily view for dental clinics: chairs, patients, treatments and bills on one page.",
+  "Problem": "Appointments, treatment plans and bills are often handled in separate places, so gaps in the day go unnoticed.",
+  "Made": "A clinic system with nine sections, led by one page that answers “how is today going?”",
+  "Gives": "The owner sees empty slots, waiting patients and unpaid bills before the day gets busy.",
+  "ChallengeT": "A clinic runs on chairs, not on charts.",
+  "Challenge": "A dental clinic earns when its chairs are in use. But the information about those chairs is spread across the diary, the treatment plan and the billing system, and different people look after each one. Dentia had to serve the dentist who wants the next patient, the front desk who checks people in and the owner who watches the numbers, without giving any of them a busy screen.",
+  "Points": [
+   "Show how full the day is at a glance",
+   "Keep check-in and invoicing one tap away",
+   "Let clinical and office staff share the same page"
+  ],
+  "Approach": "We drew the day before we drew the software. Once the chairs and slots were clear, everything else found its place around them.",
+  "Steps": [
+   [
+    "Project Image 4",
+    "The day, drawn as slots",
+    "Each square is one slot. Filled squares are booked, and pale ones are still free. The number of active chairs sits beside them."
+   ],
+   [
+    "Project Image 2",
+    "How the clinic is doing",
+    "Twelve months of performance, with a switch between revenue and patients. Underneath are monthly revenue, completed appointments and new patients."
+   ],
+   [
+    "Project Image 5",
+    "The same page on a phone",
+    "New appointment, check-in and new invoice stay within reach of a thumb."
+   ]
+  ],
+  "Decisions": [
+   [
+    "White space does the work",
+    "Clinic staff look at this all day. The page stays pale and quiet, so anything coloured is worth reading."
+   ],
+   [
+    "Money owed stands out",
+    "The unpaid total is picked out in orange, right beside the day’s appointments."
+   ],
+   [
+    "Actions sit beside the facts",
+    "Check in patient and New invoice are directly under today’s numbers, not hidden in a menu."
+   ]
+  ],
+  "OutcomeT": "The state of the clinic in one look.",
+  "Outcome": "Dentia turns the clinic’s day into one page that the dentist, the front desk and the owner can all use. It shows what is booked, who is waiting, which treatment plans need approval and what has not been paid.",
+  "Gains": [
+   "Empty slots are visible while there is still time to fill them",
+   "Treatment plans are sorted into active, awaiting approval and completed",
+   "Unpaid bills are on the first page"
+  ],
+  "Note": "The names and figures on these screens are sample data.",
+  "Next": "R7pQXkgHb"
+ },
+ "T1UCV0Ohx": {
+  "slug": "studioprimo",
+  "Kind": "Client website",
+  "Client": "Primo Motif, San Antonio",
+  "Industry": "Design agency",
+  "Services": "Strategy, web design, interface design, development",
+  "meta": "A loud, blue website for a design agency in San Antonio, designed in Figma and built in Framer. See the pages and the decisions behind them.",
+  "Background": "#3E77EB",
+  "Ink": "#FFFFFF",
+  "Cover": "Project Image 1",
+  "Summary": "A loud, blue website for a design agency in San Antonio, Texas.",
+  "Problem": "Agency websites tend to look alike, and this one had seven services to explain.",
+  "Made": "A full website with pages for services, work and culture, plus a blog. Designed in Figma and built in Framer.",
+  "Gives": "A studio you recognise from the first screen, and a blog the team can update without a developer.",
+  "ChallengeT": "Say seven things without sounding like seven agencies.",
+  "Challenge": "Studio Primo does websites, online shops, branding, apps, search, social media and video. Put all that on a page and it usually turns into a list nobody reads. The site had to show range and still feel like one studio with one voice. It also had to let the work stand out, because every project arrives with its own colours.",
+  "Points": [
+   "Make the studio recognisable from the first screen",
+   "Give services and projects pages of their own",
+   "Keep the blog easy to update after launch"
+  ],
+  "Approach": "We let the type be loud and kept everything else simple. One blue, one yellow, one very heavy typeface.",
+  "Steps": [
+   [
+    "Project Image 2",
+    "A name you can’t miss",
+    "The studio’s name fills the width of the first screen, with the show reel straight below it. Services follow as large links, so visitors choose instead of reading."
+   ],
+   [
+    "Project Image 4",
+    "Each project brings its own colour",
+    "The layout stays the same while the page takes on the client’s palette. Here it turns pink for Beloved Jewelry."
+   ],
+   [
+    "Project Image 6",
+    "Work you can filter",
+    "Visitors can narrow the projects down to websites, eCommerce or brand identity."
+   ],
+   [
+    "Project Image 5",
+    "Service pages with one job",
+    "Each one opens with a plain headline and goes straight into an example."
+   ],
+   [
+    "Project Image 7",
+    "Built for the phone too",
+    "The headline breaks into two lines and still fills the screen."
+   ]
+  ],
+  "Decisions": [
+   [
+    "Type as the picture",
+    "Huge, heavy capitals do the job that photographs do on other sites."
+   ],
+   [
+    "Blue first, yellow second",
+    "One strong blue carries the brand. Yellow is saved for the things we want people to notice."
+   ],
+   [
+    "One layout, many looks",
+    "Project pages share a structure, so new ones are quick to add and still look different."
+   ]
+  ],
+  "OutcomeT": "A site that sounds like the studio.",
+  "Outcome": "Studio Primo got a complete website with one clear voice, from the opening headline to the last line of the footer. Services, projects and articles each have a home, and the blog runs on a CMS, so the team can publish by itself.",
+  "Gains": [
+   "Seven services explained as clear choices",
+   "Project pages that adapt to each client’s colours",
+   "A blog the team can update without touching code"
+  ],
+  "Note": "Primo Motif’s website has a different design today. This page shows the version we made.",
+  "Next": "KKmAYzFkx",
+  "tag2": "TYPOGRAPHY"
+ },
+ "aZ5UJLcgr": {
+  "slug": "mscultr",
+  "Kind": "Brand identity",
+  "Client": "MS CULTR",
+  "Industry": "Culture and influencer marketing",
+  "Services": "Brand strategy, visual identity, creative direction, guidelines",
+  "meta": "A brand identity for a company that connects brands with creators: logo, typefaces, colours, symbol, pattern and guidelines.",
+  "Background": "#FF5C00",
+  "Ink": "#0B0B0B",
+  "Cover": "Project Image 9",
+  "Summary": "A brand identity for a company that connects brands with creators.",
+  "Problem": "Brands in influencer marketing age fast, because so many of them copy whatever is trending.",
+  "Made": "A full identity: logo, two typefaces, a warm palette, a symbol, a pattern and guidelines.",
+  "Gives": "One look that holds together on a phone story, a train poster and a business card.",
+  "ChallengeT": "Look current without going out of date.",
+  "Challenge": "MS CULTR works with premium companies on one side and creators on the other. It has to look serious enough for the first group and alive enough for the second. Following the trends would have worried the companies. A quiet corporate look would have lost the creators.",
+  "Points": [
+   "Speak to companies and creators in one voice",
+   "Work on posters, social posts, slides and print",
+   "Be recognisable without the full logo"
+  ],
+  "Approach": "We looked for one idea that could live inside the logo and grow into everything else. It turned out to be a small gap in a letter.",
+  "Steps": [
+   [
+    "Project Image 1",
+    "A spark inside the logo",
+    "The gap in the letter c is a four-pointed star. We call it the Spark, and it can step out of the logo and work alone."
+   ],
+   [
+    "Project Image 2",
+    "Colours with some heat",
+    "Sienna Clay, Ignite Orange and Zeitgeist Gold. They sit on cream instead of plain white, which keeps the whole brand warm."
+   ],
+   [
+    "Project Image 3",
+    "Two voices, one sentence",
+    "Al Ragas is the expressive one. Clash Grotesk is the plain one. Headlines mix both, so a single word can carry the feeling."
+   ],
+   [
+    "Project Image 6",
+    "The Spark as a window",
+    "On posters, the symbol becomes a frame for photographs."
+   ],
+   [
+    "Project Image 8",
+    "Made for the feed",
+    "Story designs keep the words large and the logo small, so a post is recognisable before anyone reads the name."
+   ],
+   [
+    "Project Image 7",
+    "And made for paper",
+    "On a business card, the logo runs right to the edge and the colours do the rest."
+   ]
+  ],
+  "Decisions": [
+   [
+    "Start with one shape",
+    "The Spark gives the brand a symbol it can use anywhere, without explaining it."
+   ],
+   [
+    "Build the pattern from it",
+    "Repeat the Spark’s curves and you get the background pattern. Nothing new had to be invented."
+   ],
+   [
+    "Write the rules down",
+    "The guidelines say which typeface does what, so new work stays in the family."
+   ]
+  ],
+  "OutcomeT": "An identity that can travel.",
+  "Outcome": "MS CULTR has a complete identity with its own colours, typefaces, symbol and pattern. The guidelines explain how each part is used, so new posts, slides and printed pieces can be made without starting again.",
+  "Gains": [
+   "Works from a phone screen to a train poster",
+   "Recognisable from its shape and colour alone",
+   "Written guidelines the whole team can follow"
+  ],
+  "Note": "The names and contact details on the printed pieces are placeholders.",
+  "Next": "T1UCV0Ohx"
+ },
+ "R7pQXkgHb": {
+  "slug": "domovate",
+  "Kind": "Concept website",
+  "Client": "Concept project",
+  "Industry": "Real estate",
+  "Services": "Strategy, web design, Framer development",
+  "Live": "https://content-path-557924.framer.app",
+  "meta": "A website concept for a luxury property developer, designed in Figma and built in Framer. See the live site and the decisions behind it.",
+  "Background": "#191919",
+  "Ink": "#FFFFFF",
+  "Cover": "Project Image 1",
+  "Summary": "A website concept for a luxury property developer in the Middle East.",
+  "Problem": "Property websites often feel like spreadsheets with photos.",
+  "Made": "A one-page website designed in Figma and built in Framer, with five sample developments.",
+  "Gives": "A working example of how we would sell premium property: pictures first, one clear next step.",
+  "ChallengeT": "Sell the feeling before the floor plan.",
+  "Challenge": "People fall for a home long before they read its details. Yet many developer websites open with a search box and a grid of small photos. We set ourselves a brief: present a developer the way an architecture magazine would, and still give the visitor an obvious way to get in touch.",
+  "Points": [
+   "Let the buildings fill the screen",
+   "Show five developments without it feeling like a catalogue",
+   "Keep the enquiry button easy to find"
+  ],
+  "Approach": "We took things away until the photographs were doing the talking, then added back only what a serious buyer needs.",
+  "Steps": [
+   [
+    "Project Image 2",
+    "It reads like a magazine",
+    "Large photographs, short lines and plenty of black. The developments appear at different sizes, so the list has some rhythm."
+   ],
+   [
+    "Project Image 4",
+    "The building is the background",
+    "The closing section gives its whole width to one house, with the name across it and a single button below."
+   ],
+   [
+    "Project Image 5",
+    "The same calm on a phone",
+    "The headline, the button and the first photograph all fit on one screen."
+   ]
+  ],
+  "Decisions": [
+   [
+    "One word in script",
+    "A handwritten-style word in the headings adds warmth to a very plain typeface."
+   ],
+   [
+    "Black, not white",
+    "A near-black page makes the photographs glow."
+   ],
+   [
+    "Enquiry before detail",
+    "Get Consultation sits at the top and comes back at the end, so a ready buyer never has to look for it."
+   ]
+  ],
+  "OutcomeT": "A working model for premium property.",
+  "Outcome": "Domovate shows how we would approach a developer, architect or estate agent selling at the top of the market. It runs as a live website, so you can scroll through it yourself.",
+  "Gains": [
+   "Photographs lead and the words support them",
+   "Five developments on one easy page",
+   "One clear action from top to bottom"
+  ],
+  "Note": "Domovate is a concept we made to show our approach. The company, the properties and the quotes are invented.",
+  "Next": "rdtJqaGVa"
+ },
+ "rdtJqaGVa": {
+  "slug": "strategybridgeai",
+  "Kind": "Client website",
+  "Client": "StrategyBridgeAI, Munich",
+  "Industry": "Financial technology and AI",
+  "Services": "Interface design, web design, Framer development",
+  "meta": "A website for a Munich fintech that turns company data into market analysis for finance teams. See the pages and the decisions behind them.",
+  "Background": "#04133A",
+  "Ink": "#FFFFFF",
+  "Cover": "Project Image 1",
+  "Summary": "A website for a Munich fintech that turns company data into market analysis for finance teams.",
+  "Problem": "The product covers reports, company lists and valuations, which is a lot to explain to a busy finance team.",
+  "Made": "A dark, structured website with pages for the platform, data and security, and the company behind it.",
+  "Gives": "Visitors see the product early and always have one clear next step: request a demo.",
+  "ChallengeT": "Explain a complex product to people who don’t have time.",
+  "Challenge": "StrategyBridgeAI serves M&A advisers, private equity investors, auditors and banks. People in those jobs want to know two things about a tool: how much work it saves, and whether they can trust the data. The website had to answer both quickly, without sounding like one more AI product.",
+  "Points": [
+   "Show the platform, don’t just describe it",
+   "Treat data security as a selling point, not small print",
+   "Lead every page to a demo request"
+  ],
+  "Approach": "We put the claim first, the product second and the detail third, so each visitor can stop as soon as they have seen enough.",
+  "Steps": [
+   [
+    "Project Image 2",
+    "The promise, then the proof",
+    "The first screen makes one claim and offers a demo. Client logos and the product itself follow straight after."
+   ],
+   [
+    "Project Image 5",
+    "The product in full view",
+    "The platform page opens on an example search, with companies, revenue and match quality on show."
+   ],
+   [
+    "Project Image 4",
+    "Trust gets its own page",
+    "The data page explains the method in five steps, from checking sources to showing how each result was reached."
+   ]
+  ],
+  "Decisions": [
+   [
+    "Blue light on black",
+    "A soft glow behind the headlines gives a data product some atmosphere, with no stock photos of handshakes."
+   ],
+   [
+    "Loud headlines, quiet details",
+    "The headlines carry the message. Smaller text is there for people who want more."
+   ],
+   [
+    "One button everywhere",
+    "Request Demo sits in the menu on every page, always in the same blue."
+   ]
+  ],
+  "OutcomeT": "A clear case for a complex product.",
+  "Outcome": "The website presents StrategyBridgeAI as a serious tool for finance teams. A visitor can see what the platform does, who uses it and how the data is checked, then ask for a demo from any page.",
+  "Gains": [
+   "The platform is shown in use on the first page",
+   "The data method is explained in five plain steps",
+   "A demo request is one click away on every page"
+  ],
+  "Note": "StrategyBridgeAI’s website has a different design today. This page shows the version we made.",
+  "Next": "aZ5UJLcgr"
+ }
+}
