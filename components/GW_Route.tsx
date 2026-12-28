@@ -65,7 +65,7 @@ export default function GW_Route({ ways = WAYS, from = "You are here", to = "Whe
             <div className="ways">{list.map((w, i) => <button key={i} type="button" className="way" aria-pressed={i === at} onClick={() => { used.current = true; setAt(i) }}><span className="t">{w.title}</span><span className="fold"><span><span className="x">{w.text}</span></span></span></button>)}</div>
             <div className="map" data-here={here} role="img" aria-label={`From ${from.toLowerCase()} to ${to.toLowerCase()}, by way of: ${stops.join(", ")}`}>
                 <svg viewBox="0 0 720 560" aria-hidden="true"><path className="dash" d={ROADS[at]} /><path className="road" ref={road} d={ROADS[at]} /><circle cx="58" cy="500" r="11" fill="#0000F8" stroke="#FAFAFF" strokeWidth="6" /><circle className="halo" cx="640" cy="92" r="26" /><circle className="halo" cx="640" cy="92" r="26" /><circle cx="640" cy="92" r="26" fill="#F95523" /><circle cx="640" cy="92" r="9" fill="#FAFAFF" /><g ref={ball}><circle r="15" fill="#F95523" stroke="#FAFAFF" strokeWidth="5" /></g></svg>
-                <span className="end" style={{ left: "13%", top: "101%" }}>{from}</span><span className="end" style={{ left: "82%", top: "5%" }}>{to}</span>
+                <span className="end" style={{ left: "13%", top: "101%" }}>{from}</span><span className="end" style={{ right: 0, top: "4%", transform: "translateY(-50%)" }}>{to}</span>
                 {stops.map((s, i) => spots[i] && <span key={at + "-" + i} className="pin" data-on={on > i} style={{ left: spots[i][0] + "%", top: spots[i][1] + "%" }}>{s}</span>)}
             </div>
         </div>
