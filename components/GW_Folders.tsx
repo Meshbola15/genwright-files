@@ -51,7 +51,9 @@ export default function GW_Folders({ rows = ROWS, style }) {
     const tap = (i, e) => { const el = e.currentTarget; setSt((s) => (s.on === i ? { on: -1, was: i, run: false } : { on: i, was: s.on, run: !still() })); setTimeout(() => { const t = el.getBoundingClientRect().top; if (t < 70) scrollBy({ top: t - 84, behavior: still() ? "auto" : "smooth" }) }, 620) }
     React.useEffect(() => { const m = matchMedia("(min-width:810px)"), f = () => m.matches && setSt((s) => (s.on < 0 ? { on: 0, was: -1, run: false } : s)); m.addEventListener("change", f); return () => m.removeEventListener("change", f) }, [])
     const key = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = (st.on + d + n) % n; pick(i); tabs.current.children[i].focus() }
-    const see = (i, e) => { const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z) setShape((o) => (Math.abs((o[i] || 0) - z) < 0.004 ? o : { ...o, [i]: z })) }
+    // Measured once per picture. Measuring on every redraw could loop until React shut the section down
+    const known = React.useRef({})
+    const see = (i, e) => { const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z && !known.current[i]) { known.current[i] = z; setShape((o) => ({ ...o, [i]: z })) } }
     const lean = (e) => { if (e.pointerType !== "mouse" || still()) return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", ((e.clientX - r.left) / r.width) * 2 - 1); e.currentTarget.style.setProperty("--y", ((e.clientY - r.top) / r.height) * 2 - 1) }
     const flat = (e) => { e.currentTarget.style.setProperty("--x", 0); e.currentTarget.style.setProperty("--y", 0) }
     return (

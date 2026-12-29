@@ -39,7 +39,9 @@ const CSS = `${presets({ h4: ".gww .cap b,.gww .side", b4: ".gww .cap p" })}.gww
 export default function GW_WorkWall({ projects = [], first = "Best of", max = 7, font, style }) {
     const list = projects || [], groups = [...(list.some((p) => p.best) ? [first] : []), ...new Set(list.map((p) => p.group).filter(Boolean))]
     const [tab, setTab] = React.useState(groups[0]), [on, setOn] = React.useState(0), [wait, setWait] = React.useState(null), [near, setNear] = React.useState(false), [bar, setBar] = React.useState([5, 0]), [shape, setShape] = React.useState({}), [swap, setSwap] = React.useState(false)
-    const see = (k, e) => { const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z) setShape((o) => (Math.abs((o[k] || 0) - z) < 0.004 ? o : { ...o, [k]: z })) }
+    // Measured once per picture. Measuring on every redraw could loop until React shut the section down
+    const known = React.useRef({})
+    const see = (k, e) => { const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z && !known.current[k]) { known.current[k] = z; setShape((o) => ({ ...o, [k]: z })) } }
     const wall = React.useRef(null), tabs = React.useRef(null), was = React.useRef(0), now = groups.includes(tab) ? tab : groups[0]
     const show = (now === first ? list.filter((p) => p.best) : list.filter((p) => p.group === now)).slice(0, max), n = show.length
     const wide = n > 2 ? "61.4cqw" : n === 2 ? "68cqw" : "100cqw", thin = n > 1 ? `calc((100cqw - ${wide} - ${n - 1}*var(--g))/${n - 1})` : "0px"

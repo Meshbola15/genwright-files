@@ -74,7 +74,9 @@ export default function GW_WorkRing({ projects = [], turn = 4.5, style }) {
         el.addEventListener("pointerdown", down); el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up); el.addEventListener("keydown", key); el.addEventListener("pointerenter", enter); el.addEventListener("pointerleave", leave)
         return () => { alive = false; cancelAnimationFrame(raf); eye.disconnect(); size.disconnect(); el.removeEventListener("pointerdown", down); el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); el.removeEventListener("keydown", key); el.removeEventListener("pointerenter", enter); el.removeEventListener("pointerleave", leave) }
     }, [n, turn])
-    const measure = (i, e) => { if (!i && e && e.complete && e.naturalWidth && !first) setTimeout(() => setFirst(true), 0); const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z) setShape((o) => (o[i] === z ? o : { ...o, [i]: z })) }
+    // Measured once per picture. Measuring on every redraw could loop until React shut the section down
+    const known = React.useRef({})
+    const measure = (i, e) => { if (!i && e && e.complete && e.naturalWidth && !first) setTimeout(() => setFirst(true), 0); const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z && !known.current[i]) { known.current[i] = z; setShape((o) => ({ ...o, [i]: z })) } }
     const Arrow = ({ flip }) => <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" style={flip ? { transform: "scaleX(-1)" } : undefined}><path d="M1 9h15M10 3l6 6-6 6" /></svg>
     return (
         <div className="gwr" style={{ ...style, width: "100%" }}><style dangerouslySetInnerHTML={{ __html: CSS }} />
