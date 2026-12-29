@@ -22,7 +22,7 @@ export default function GW_BigEmail({ email = "hello@genwright.studio", style })
     const copy = async () => { try { await navigator.clipboard.writeText(email); setSaid("Copied.") } catch (e) { setSaid("Your browser blocked the copy.") } }
     return (
         <div className="gwe" style={{ ...style, width: "100%" }}>
-            <style>{CSS}</style>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
             <button ref={box} type="button" aria-label={"Copy " + email} onPointerMove={move} onPointerLeave={rest} onClick={copy}>{[...email].map((c, i) => <span key={i} aria-hidden="true" style={c === "@" ? { fontFamily: '"PP Neue Montreal Regular","PP Neue Montreal","Inter Tight",Inter,sans-serif', margin: "0 .02em" } : undefined}>{c}</span>)}</button>
             <p><span aria-live="polite">{said || "Click to copy the address."}</span> Or <a href={"mailto:" + email}>open your email app</a>.</p>
         </div>

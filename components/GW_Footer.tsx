@@ -80,7 +80,7 @@ export default function GW_Footer({ title = "What does your business need next?"
     const ext = (u) => (/^https?:/.test(u || "") ? { target: "_blank", rel: "noopener" } : {})
     const arrow = <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M1 13 13 1M4 1h9v9" /></svg>
     return (
-        <div className="gwf" ref={root} style={{ ...style, width: "100%", "--bg": background, "--ink": color }}><style>{CSS}</style><div className="fx" ref={fx}>
+        <div className="gwf" ref={root} style={{ ...style, width: "100%", "--bg": background, "--ink": color }}><style dangerouslySetInnerHTML={{ __html: CSS }} /><div className="fx" ref={fx}>
             <div className="in"><div><h2 className="h">{title}</h2>{text ? <p className="x">{text}</p> : null}<div className="bs"><a className="b" href={link} {...ext(link)}>{button}{arrow}</a>{second ? <a className="b" href={secondLink} {...ext(secondLink)}>{second}{arrow}</a> : null}</div></div>
                 <nav className="ln" aria-label="Footer">{(columns || []).map((c, i) => <div key={i}><small>{c.title}</small>{((c.links && c.links.length ? c.links : (COLS.find((d) => d.title === c.title) || {}).links) || []).map((l, k) => <a key={k} href={l.link} {...ext(l.link)}>{l.text}</a>)}</div>)}</nav></div>
             <div className="bt"><span>{legal}</span><button type="button" onClick={() => scrollTo({ top: 0, behavior: "smooth" })}>Back to top</button></div>

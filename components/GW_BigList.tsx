@@ -24,7 +24,7 @@ export default function GW_BigList({ rows = [{ title: "Row", text: "Text" }], co
     const over = (e, i) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--o", e.clientY < r.top + r.height / 2 ? "0%" : "100%"); setOn(i) }
     return (
         <div className="gwb" style={{ ...style, width: "100%", "--c": color, "--k": ink }}>
-            <style>{CSS}</style>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
             {rows.map((r, i) => <button key={i} type="button" aria-expanded={on === i} onPointerEnter={(e) => over(e, i)} onFocus={() => setOn(i)} onClick={() => setOn(i)}><b>{r.title}</b><span className="w" style={{ opacity: 1, transform: "none" }}><span>{r.text}</span></span></button>)}
         </div>
     )

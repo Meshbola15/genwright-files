@@ -61,7 +61,7 @@ export default function GW_Route({ ways = WAYS, from = "You are here", to = "Whe
         eye.observe(p.ownerSVGElement); return () => { cancelAnimationFrame(raf); eye.disconnect() }
     }, [at, list.length])
     return (
-        <div className="gwo" ref={root} style={{ ...style, width: "100%" }}><style>{CSS}</style>
+        <div className="gwo" ref={root} style={{ ...style, width: "100%" }}><style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="ways">{list.map((w, i) => <button key={i} type="button" className="way" aria-pressed={i === at} onClick={() => { used.current = true; setAt(i) }}><span className="t">{w.title}</span><span className="fold"><span><span className="x">{w.text}</span></span></span></button>)}</div>
             <div className="map" data-here={here} role="img" aria-label={`From ${from.toLowerCase()} to ${to.toLowerCase()}, by way of: ${stops.join(", ")}`}>
                 <svg viewBox="0 0 720 560" aria-hidden="true"><path className="dash" d={ROADS[at]} /><path className="road" ref={road} d={ROADS[at]} /><circle cx="58" cy="500" r="11" fill="#0000F8" stroke="#FAFAFF" strokeWidth="6" /><circle className="halo" cx="640" cy="92" r="26" /><circle className="halo" cx="640" cy="92" r="26" /><circle cx="640" cy="92" r="26" fill="#F95523" /><circle cx="640" cy="92" r="9" fill="#FAFAFF" /><g ref={ball}><circle r="15" fill="#F95523" stroke="#FAFAFF" strokeWidth="5" /></g></svg>

@@ -94,11 +94,11 @@ export default function GW_Process({ layout = "stage", steps = STEPS, style }) {
         read(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); return () => { cancelAnimationFrame(raf); removeEventListener("scroll", on); removeEventListener("resize", on) }
     }, [layout, list.length])
     if (layout === "row")
-        return <div className="gwp row" ref={root} style={{ ...style, width: "100%" }}><style>{CSS}</style>{list.map((s, i) => <section key={i} className="rs"><Art step={i} from={i ? i - 1 : null} /><div><h3 className="hd">{s.title}</h3><p className="le">{s.lead}</p><p className="tx">{s.text}</p></div></section>)}</div>
+        return <div className="gwp row" ref={root} style={{ ...style, width: "100%" }}><style dangerouslySetInnerHTML={{ __html: CSS }} />{list.map((s, i) => <section key={i} className="rs"><Art step={i} from={i ? i - 1 : null} /><div><h3 className="hd">{s.title}</h3><p className="le">{s.lead}</p><p className="tx">{s.text}</p></div></section>)}</div>
     if (layout === "stack")
-        return <div className="gwp" ref={root} style={{ ...style, width: "100%" }}><style>{CSS}</style>{list.map((s, i) => <section key={i} className="cd" style={{ "--n": i, "--t": CARDS[i][0], "--k": CARDS[i][1], ...(onCanvas() ? { position: "relative", top: 0 } : {}) }}><div><h3 className="big">{s.title}</h3><div><p className="le">{s.lead}</p><p className="tx">{s.text}</p></div></div><Art step={i} from={Math.max(0, i - 1)} /></section>)}</div>
+        return <div className="gwp" ref={root} style={{ ...style, width: "100%" }}><style dangerouslySetInnerHTML={{ __html: CSS }} />{list.map((s, i) => <section key={i} className="cd" style={{ "--n": i, "--t": CARDS[i][0], "--k": CARDS[i][1], ...(onCanvas() ? { position: "relative", top: 0 } : {}) }}><div><h3 className="big">{s.title}</h3><div><p className="le">{s.lead}</p><p className="tx">{s.text}</p></div></div><Art step={i} from={Math.max(0, i - 1)} /></section>)}</div>
     return (
-        <div className="gwp stage" ref={root} style={{ ...style, width: "100%" }}><style>{CSS}</style>
+        <div className="gwp stage" ref={root} style={{ ...style, width: "100%" }}><style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div>{list.map((s, i) => <section key={i} className="st" data-on={onCanvas() || i === now}><Art step={i} from={Math.max(0, i - 1)} /><h3 className="ti">{s.title}</h3><p className="le">{s.lead}</p><p className="tx">{s.text}</p></section>)}</div>
             <div className="hold"><Art step={onCanvas() ? 2 : now} /><div className="bar">{list.map((_, i) => <i key={i} data-on={i <= (onCanvas() ? 2 : now)} />)}</div></div>
         </div>

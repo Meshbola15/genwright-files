@@ -70,7 +70,7 @@ export default function GW_WorkIndex({ projects = [], all = "All", limit = 0, mo
     const seg = (name, items, val, set, k, count) => <div className="seg" role="group" aria-label={name}><i style={{ transform: `translateX(${bars[k][0]}px)`, width: bars[k][1] }} />{items.map((g) => <button key={g} type="button" aria-pressed={g === val} onPointerEnter={() => count && warm(g)} onFocus={() => count && warm(g)} onClick={() => { if (g === val) return; mark(); setHot(-1); set(g) }}>{g}{count && <sup>{g === all ? list.length : list.filter((p) => p.group === g).length}</sup>}</button>)}</div>
     return (
         <div className="gwx" ref={root} style={{ ...style, width: "100%" }}>
-            <style>{CSS}</style>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="bar">{seg("Kind of work", groups, now, setTab, 0, true)}{seg("Layout", ["Pictures", "List"], view, setView, 1)}</div>
             {view === "Pictures" ? (
                 <div className="g">{show.map((p, i) => <a key={p.name} data-id={p.name} href={p.link || undefined} {...(/^https?:/.test(p.link || "") ? { target: "_blank", rel: "noopener" } : {})} style={{ "--r": R[i], "--n3": wide[i][0], "--s3": wide[i][1], "--n2": mid[i][0], "--s2": mid[i][1], "--t": p.tint || "#111", "--i": p.ink || "#fff" }} onPointerEnter={(e) => film(e, true)} onPointerLeave={(e) => film(e, false)}>

@@ -61,7 +61,7 @@ function Step({ title, text, image, clip, tilt, radius }) {
  */
 export default function GW_ScreenReel(props) {
     const { tilt = 16, radius = 16, font, style } = props, steps = [1, 2, 3, 4, 5, 6].map((n) => ({ title: props["title" + n], text: props["text" + n], image: props["image" + n], clip: props["clip" + n] })).filter((s) => src(s.image))
-    return <div className="gwr" style={{ ...style, width: "100%", overflowX: "clip", ...face(font) }}><style>{CSS}</style><div>{steps.length ? steps.map((s, i) => <Step key={i} {...s} tilt={tilt} radius={radius} />) : <p style={{ padding: 30 }}>Add an image and a title for each step in the panel on the right.</p>}</div></div>
+    return <div className="gwr" style={{ ...style, width: "100%", overflowX: "clip", ...face(font) }}><style dangerouslySetInnerHTML={{ __html: CSS }} /><div>{steps.length ? steps.map((s, i) => <Step key={i} {...s} tilt={tilt} radius={radius} />) : <p style={{ padding: 30 }}>Add an image and a title for each step in the panel on the right.</p>}</div></div>
 }
 
 addPropertyControls(GW_ScreenReel, {

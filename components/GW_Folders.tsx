@@ -55,7 +55,7 @@ export default function GW_Folders({ rows = ROWS, style }) {
     const lean = (e) => { if (e.pointerType !== "mouse" || still()) return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", ((e.clientX - r.left) / r.width) * 2 - 1); e.currentTarget.style.setProperty("--y", ((e.clientY - r.top) / r.height) * 2 - 1) }
     const flat = (e) => { e.currentTarget.style.setProperty("--x", 0); e.currentTarget.style.setProperty("--y", 0) }
     return (
-        <div className="gwd" data-run={st.run} style={{ ...style, width: "100%", "--n": n }}><style>{CSS}</style>
+        <div className="gwd" data-run={st.run} style={{ ...style, width: "100%", "--n": n }}><style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="tabs" role="tablist" aria-label="Services" ref={tabs} onKeyDown={key}>{list.map((r, i) => <button key={i} type="button" role="tab" id={id + "t" + i} aria-controls={id + "p" + i} aria-selected={i === st.on} tabIndex={i === st.on ? 0 : -1} className="tab" style={{ "--t": r.tint, "--i": r.ink }} onClick={() => pick(i)}>{r.tab || r.title}</button>)}</div>
             <div className="well">{list.map((r, i) => { const pic = src(r.image), Pa = r.link ? "a" : "div"
                 return <section key={i} className="fo" id={id + "p" + i} role="tabpanel" aria-labelledby={id + "t" + i} data-on={i === st.on} data-was={i === st.was} style={{ "--t": r.tint, "--i": r.ink }}>

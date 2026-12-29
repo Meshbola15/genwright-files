@@ -65,7 +65,7 @@ export default function GW_SketchToReal({ scenes = SCENES, hold = 3.4, style }) 
     const now = scenes[at] || scenes[0]
     return (
         <div className="gws" style={{ ...style, width: "100%" }}>
-            <style>{CSS}</style>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="st" ref={box} tabIndex={0} role="img" aria-label={`${now.name}: the sketch on one side and the finished ${now.kind} on the other. Use the arrow keys to compare them.`}>
                 {list.map((b, i) => <span key={i} className={"bx " + b[4]} style={{ "--i": i, left: b[0] / 14.4 + "%", top: b[1] / 9 + "%", width: b[2] / 14.4 + "%", height: b[3] / 9 + "%", opacity: b[2] && b[3] ? 1 : 0 }} />)}
                 <div className="re">{scenes.map((s, i) => (src(s.image) ? <img key={i} {...sizes(s.image)} src={clean(src(s.image))} alt="" data-on={i === at} draggable={false} loading={i ? "lazy" : "eager"} /> : null))}</div>

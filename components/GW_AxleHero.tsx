@@ -121,7 +121,7 @@ export default function GW_AxleHero(props) {
     const step = (k) => (api.current ? api.current.go(k) : setAt((at + k + projects.length) % projects.length)), head = { margin: 0, fontWeight: 400, fontFamily: SANS, ...face(titleFont) }
     return (
         <section ref={box} className="gwh-s" style={{ ...style, position: "relative", width: "100%", height: "100%", minHeight: narrow ? 760 : 700, overflow: "hidden", isolation: "isolate", background, color: "#000", fontFamily: SANS, letterSpacing: "-0.02em", ...face(bodyFont, BOOK) }}>
-            <style>{BTN}</style>
+            <style dangerouslySetInnerHTML={{ __html: BTN }} />
             <div ref={stage} style={{ position: "absolute", inset: 0 }}>{!url && <Hint />}</div>
             <div ref={a} className="gwh-a" style={{ position: "relative", zIndex: 2, pointerEvents: "none", display: "grid", gridTemplateColumns: narrow ? "minmax(0,1fr)" : "minmax(0,2.35fr) minmax(0,1fr)", gap: narrow ? 16 : "20px 50px", alignItems: "end", maxWidth: "max(1560px, 86vw)", margin: "0 auto", boxSizing: "border-box", padding: `${narrow ? 92 : top}px ${narrow ? 18 : side}px 0` }}>
                 <div>

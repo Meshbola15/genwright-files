@@ -45,7 +45,7 @@ export default function GW_Ask({ questions = LIST, open = "1", name = "Meshack a
         if (innerWidth < 810 && e) e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" })
     }
     return (
-        <div className="gwq" style={{ ...style, width: "100%", position: "relative" }}><style>{CSS}</style>
+        <div className="gwq" style={{ ...style, width: "100%", position: "relative" }}><style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="qs" role="group" aria-label="Questions">{list.map((x, i) => <button key={i} type="button" className="q" data-asked={asked.includes(i)} onClick={(e) => ask(i, e)}>{x.q}</button>)}</div>
             <div className="box">
                 <div className="who">{src(photo) ? <img src={at(src(photo), 512)} alt="" /> : <i />}<div><b>{name}</b><span>{note}</span></div></div>

@@ -33,7 +33,7 @@ export default function GW_PriceRanges({ kinds = KINDS, start = 2, button = "Sta
     const [on, setOn] = React.useState(Math.min(kinds.length, Math.max(1, start)) - 1), k = kinds[on] || kinds[0]
     return (
         <div className="gwr" style={{ ...style, width: "100%" }}>
-            <style>{CSS}</style>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="in">
                 <div className="pick" role="group" aria-label="Kind of project">{kinds.map((x, i) => <button key={i} type="button" aria-pressed={i === on} onClick={() => setOn(i)}>{x.name}<svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 16 16 2M5 2h11v11" /></svg></button>)}</div>
                 <div className="out" aria-live="polite">

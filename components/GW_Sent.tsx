@@ -52,7 +52,7 @@ export default function GW_Sent({ title = "Thank you. Your message is with us.",
     }, [])
     const ext = (u) => (/^https?:/.test(u || "") ? { target: "_blank", rel: "noopener" } : {}), arrow = <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M1 13 13 1M4 1h9v9" /></svg>
     return (
-        <div className="gwy" style={{ ...style, width: "100%" }}><style>{CSS}</style><div className="in">
+        <div className="gwy" style={{ ...style, width: "100%" }}><style dangerouslySetInnerHTML={{ __html: CSS }} /><div className="in">
             <div className="tp"><div><h1 className="h">{title.split(" ").map((w, i) => <React.Fragment key={i}><span style={{ "--k": i }}>{w}</span>{" "}</React.Fragment>)}</h1><p className="x">{text}</p><div className="bs"><a className="b" href={link} {...ext(link)}>{button}{arrow}</a>{second ? <a className="b" href={secondLink} {...ext(secondLink)}>{second}{arrow}</a> : null}</div></div>
                 <div className="sk" data-in={landed} aria-hidden="true"><svg viewBox="0 0 680 540"><defs><mask id="gwyM" maskUnits="userSpaceOnUse" x="-20" y="-20" width="720" height="580"><path ref={mask} d={ROAD} fill="none" stroke="#fff" strokeWidth="16" /></mask></defs><g mask="url(#gwyM)"><path className="rd" d={ROAD} /></g><path ref={road} d={ROAD} fill="none" stroke="none" /><circle className="ring" cx="590" cy="132" r="76" /><g className="goal"><circle cx="590" cy="132" r="44" fill="#F95523" /><path className="tick" pathLength="1" d="M571 133 585 147 611 118" /></g>
                     <g ref={plane}><path d="M52 0-34-34-18 0Z" fill="#0000F8" /><path d="M52 0-34 34-18 0Z" fill="#00009C" /></g></svg><canvas ref={cv} /></div></div>

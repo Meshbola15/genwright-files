@@ -69,7 +69,7 @@ export default function GW_WorkWall({ projects = [], first = "Best of", max = 7,
     const lean = (e) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", ((e.clientX - r.left) / r.width - 0.5) * 2); e.currentTarget.style.setProperty("--y", ((e.clientY - r.top) / r.height - 0.5) * 2) }
     return (
         <div className="gww" style={{ ...style, width: "100%", ...(font && font.fontFamily ? { fontFamily: font.fontFamily } : {}) }}>
-            <style>{CSS}</style>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="tabs" ref={tabs} role="group" aria-label="Filter the work">
                 <i style={{ transform: `translateX(${bar[0]}px)`, width: bar[1] }} />
                 {groups.map((g) => <button key={g} type="button" aria-pressed={g === now} onClick={(e) => pick(g, e)}>{g}</button>)}

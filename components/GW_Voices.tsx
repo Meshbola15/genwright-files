@@ -89,7 +89,7 @@ function Deck({ list, hint, quiet, style }) {
         return () => { live = false; cancelAnimationFrame(raf); eye.disconnect(); size.disconnect(); box.removeEventListener("pointerdown", down); box.removeEventListener("pointermove", move); box.removeEventListener("pointerup", up); box.removeEventListener("pointercancel", up) }
     }, [n, quiet])
     return (
-        <div className="gwv deck" style={{ ...style, width: "100%" }}><style>{CSS}</style>
+        <div className="gwv deck" style={{ ...style, width: "100%" }}><style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div><div className="who">{list.map((p, i) => <button key={i} type="button" aria-pressed={i === top} aria-label={`Read what ${p.name} said`} onClick={() => api.current.pull(i)}><Face p={p} /><span><span className="nm">{p.name}</span><span className="rl">{p.role}</span></span></button>)}</div>{hint ? <p className="hint">{hint}</p> : null}</div>
             <div className="pile" ref={pile}>{list.map((p, i) => <article key={i} className="card" data-top={i === 0} style={{ "--t": p.tint, "--i": p.ink, "--mk": /^(#fff|rgb\(25)/i.test(p.ink || "") ? "rgba(255,255,255,.26)" : "rgba(255,255,255,.5)", zIndex: n - i }}><blockquote><Quote p={p} /></blockquote><div className="by"><Face p={p} /><span><span className="nm">{p.name}</span><span className="rl">{p.role}</span></span><button className="nx" type="button" aria-label="Next quote" onClick={() => api.current.next(1)}><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M1 9h15M10 3l6 6-6 6" /></svg></button></div></article>)}</div>
         </div>
@@ -108,7 +108,7 @@ function Words({ list, every, style }) {
     }, [i, n, every])
     const line = p.mark || p.quote, words = ("“" + line + "”").split(" ")
     return (
-        <div ref={root} className="gwv words" data-run={run} style={{ ...style, width: "100%", "--was": was || p.tint, "--i": p.ink, "--ox": o[0], "--oy": o[1] }} onPointerEnter={(e) => (hot.current = e.pointerType === "mouse")} onPointerLeave={() => (hot.current = false)}><style>{CSS}</style>
+        <div ref={root} className="gwv words" data-run={run} style={{ ...style, width: "100%", "--was": was || p.tint, "--i": p.ink, "--ox": o[0], "--oy": o[1] }} onPointerEnter={(e) => (hot.current = e.pointerType === "mouse")} onPointerLeave={() => (hot.current = false)}><style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="lay" key={"l" + i} style={{ background: p.tint }} />
             <div className="in">
                 <div className="pick">{list.map((q, k) => <button key={k} type="button" aria-pressed={k === i} aria-label={`Read what ${q.name} said`} onClick={() => pick(k)}><Face p={q} /><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" pathLength="100" /></svg></button>)}</div>

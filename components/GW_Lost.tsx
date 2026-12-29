@@ -65,7 +65,7 @@ export default function GW_Lost({ title = "This page has gone missing.", text = 
         return () => { alive = false; clearTimeout(t0); cancelAnimationFrame(raf); size.disconnect(); b.removeEventListener("pointerdown", down); b.removeEventListener("pointermove", move); b.removeEventListener("pointerup", up); b.removeEventListener("pointercancel", up) }
     }, [])
     return (
-        <div className="gwn" style={{ ...style, width: "100%" }}><style>{CSS}</style>
+        <div className="gwn" style={{ ...style, width: "100%" }}><style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="st" ref={st} data-out={out} data-near={near}><div className="dg"><Four /><span className="gap" ref={gap} /><Four /></div><div className="fl" /><button type="button" className="o" ref={ball} aria-label={button} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); api.current.home() } }} /></div>
             <div className="bt"><div className="sw" key={found ? "f" : "l"}><h1 className="h">{found ? foundTitle : title}</h1><p className="x" aria-live="polite">{found ? foundText : text}</p>{out && !found ? <button type="button" className="nt" onClick={() => api.current.home()}>{button}</button> : null}</div>
                 <nav className="ln" aria-label="Pages to try">{(links || []).map((l, i) => <a key={i} href={l.link}><span>{l.text}</span><svg width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><path d="M1 13 13 1M4 1h9v9" /></svg></a>)}</nav></div>

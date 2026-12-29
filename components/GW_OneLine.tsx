@@ -61,7 +61,7 @@ export default function GW_OneLine({ title = "From bridges to *business systems.
     const words = steps.map((x, i) => <li key={i}><h3>{x.title}</h3><p>{x.text}</p></li>)
     return (
         <section ref={root} className="gwl" data-still={quiet} style={{ ...style, width: "100%", "--bg": background, "--ink": color, height: quiet ? "auto" : `calc(100vh + ${many * length}vh)` }}>
-            <style>{CSS}</style>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
             {quiet ? (
                 <><h2 style={{ margin: "0 auto" }}>{plain(title)}</h2><div className="flat"><svg viewBox="100 60 4600 390" aria-hidden="true"><path d={D} /></svg><ol>{words}</ol></div></>
             ) : (

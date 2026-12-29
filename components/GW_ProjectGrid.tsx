@@ -156,7 +156,7 @@ export default function GW_ProjectGrid({ projects = PROJECTS, files = "", base =
     const film = (p, radius) => <Film video={files && slash(files) + "rec/" + p.slug + ".mp4"} large={files && slash(files) + "rec/" + p.slug + "-2x.mp4"} still={files && slash(files) + "img/" + p.slug + "-tile.webp"} end={p.rest !== false} hold={hold} play={play} radius={radius} alt={p.name + " opening"} />
     return (
         <div className="gwp" style={{ ...style, width: "100%", ...face(font) }}>
-            <style>{CSS}</style>
+            <style dangerouslySetInnerHTML={{ __html: CSS }} />
             {big && <a className="big" href={slash(base) + big.slug}>{film(big, 0)}<div><b>{big.name}</b><i>View case study</i></div></a>}
             <div className="pk" role="group" aria-label="Filter projects">{groups.map((g) => <button key={g} aria-pressed={only === g} onClick={() => setOnly(g)}>{g} {g === "All" ? projects.length : projects.filter((p) => p.group === g).length}</button>)}<button className="hush" aria-pressed={!play} onClick={() => setPlay(!play)}>{play ? "Pause recordings" : "Play recordings"}</button></div>
             <div className="gd">{list.map((p) => <a key={p.slug} href={slash(base) + p.slug}>{film(p, 16)}<h3>{p.name}</h3><p>{p.line}</p></a>)}</div>

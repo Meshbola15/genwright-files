@@ -38,5 +38,5 @@ export default function GW_HeaderMotion({ style }) {
         read(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on); document.addEventListener("focusin", focus)
         return () => { cancelAnimationFrame(raf); removeEventListener("scroll", on); removeEventListener("resize", on); document.removeEventListener("focusin", focus); delete root.dataset.gwh }
     }, [])
-    return <div style={{ ...style, width: 0, height: 0, overflow: "hidden", pointerEvents: "none" }} aria-hidden="true"><style>{CSS}</style></div>
+    return <div style={{ ...style, width: 0, height: 0, overflow: "hidden", pointerEvents: "none" }} aria-hidden="true"><style dangerouslySetInnerHTML={{ __html: CSS }} /></div>
 }

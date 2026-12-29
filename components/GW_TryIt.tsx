@@ -47,7 +47,7 @@ export default function GW_TryIt({ slug = "loomline", background, text, font, st
     const box = React.useRef(null), idea = IDEAS[slug]
     React.useEffect(() => (idea ? mountTry(box.current, { ...idea, bg: background, ink: text }) : undefined), [slug, background, text])
     if (!idea) return null
-    return <div style={{ ...style, width: "100%", background, borderRadius: 12, padding: "clamp(20px,4vw,64px)", boxSizing: "border-box", ...face(font) }}><style>{LOOK}</style><div ref={box} className="gwt1" /></div>
+    return <div style={{ ...style, width: "100%", background, borderRadius: 12, padding: "clamp(20px,4vw,64px)", boxSizing: "border-box", ...face(font) }}><style dangerouslySetInnerHTML={{ __html: LOOK }} /><div ref={box} className="gwt1" /></div>
 }
 
 addPropertyControls(GW_TryIt, {

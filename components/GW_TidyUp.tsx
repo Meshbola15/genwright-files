@@ -60,7 +60,7 @@ export default function GW_TidyUp({ before = "Before", after = "After", style })
     }, [])
     const pick = (v) => { used.current = true; setTidy(v) }
     return (
-        <div className="gwt" style={{ ...style, width: "100%" }}><style>{CSS}</style>
+        <div className="gwt" style={{ ...style, width: "100%" }}><style dangerouslySetInnerHTML={{ __html: CSS }} />
             <div className="bx" ref={box} data-tidy={tidy} role="img" aria-label="An example: loose notes, messages and spreadsheet rows become one screen that shows the day’s jobs, payments and messages.">
                 <div className="win"><b>Today</b><i /></div>
                 {P.map((p, i) => { const s = p.s || [0, 0, 0, 0], q = p.q || [0, 0, 0]; return (

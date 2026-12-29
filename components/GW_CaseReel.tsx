@@ -42,7 +42,7 @@ export default function GW_CaseReel(props) {
     const { radius = 12, font, style } = props
     const steps = [1, 2, 3, 4, 5, 6].map((n) => ({ title: props["title" + n], text: props["text" + n], image: props["image" + n] })).filter((s) => src(s.image) && s.title)
     const two = (n) => String(n).padStart(2, "0"), kinds = ["wide", "left", "right"]
-    return <div className="gwc" style={{ ...style, width: "100%", overflowX: "clip", "--r": radius + "px", fontFamily: (font && font.fontFamily) || HEAD }}><style>{CSS}</style><div>{steps.length ? steps.map((s, i) => <Step key={i} {...s} kind={kinds[i % 3]} n={two(i + 1)} of={two(steps.length)} />) : <p>Add a picture and a title for each step.</p>}</div></div>
+    return <div className="gwc" style={{ ...style, width: "100%", overflowX: "clip", "--r": radius + "px", fontFamily: (font && font.fontFamily) || HEAD }}><style dangerouslySetInnerHTML={{ __html: CSS }} /><div>{steps.length ? steps.map((s, i) => <Step key={i} {...s} kind={kinds[i % 3]} n={two(i + 1)} of={two(steps.length)} />) : <p>Add a picture and a title for each step.</p>}</div></div>
 }
 const one = (n) => ({ ["image" + n]: { type: ControlType.ResponsiveImage, title: "Picture " + n }, ["title" + n]: { type: ControlType.String, title: "Title " + n }, ["text" + n]: { type: ControlType.String, title: "Text " + n, displayTextArea: true } })
 addPropertyControls(GW_CaseReel, { ...one(1), ...one(2), ...one(3), ...one(4), ...one(5), ...one(6), radius: { type: ControlType.Number, title: "Corners", min: 0, max: 40, defaultValue: 12 }, font: { type: ControlType.Font, title: "Font" } })

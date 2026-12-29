@@ -28,7 +28,7 @@ export default function GW_LitText({ text = "Words light up as you read.", color
     const words = text.replace(/\*/g, "").split(/\s+/).filter(Boolean).map((t) => ({ t }))
     return (
         <div style={{ ...style, width: "100%" }}>
-            <style>{presets({ h2: ".gwlit" })}</style>
+            <style dangerouslySetInnerHTML={{ __html: presets({ h2: ".gwlit" }) }} />
             <p ref={box} className="gwlit" style={{ margin: 0, color, textWrap: "pretty" }}>
                 {words.map((w, i) => <React.Fragment key={i}><span data-w="">{w.t}</span> </React.Fragment>)}
             </p>
