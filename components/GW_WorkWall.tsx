@@ -26,7 +26,7 @@ const CSS = `${presets({ h4: ".gww .cap b,.gww .side", b4: ".gww .cap p" })}.gww
 .gww .cap b{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;font-weight:400}.gww .cap p{margin:9px 0 0;max-width:33em;opacity:.95;text-wrap:pretty}
 .gww .go{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid currentColor;transition:background .3s,color .3s}.gww .p:hover .go{background:var(--i);color:var(--t)}
 .gww .cap small{padding:7px 12px;border:1px solid currentColor;border-radius:99px;font-size:14px;line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.gww .wall[data-wait=true] .p{clip-path:inset(100% 0 0 0 round 16px)}.gww .wall[data-wait=false][data-run=true] .p{animation:gwwUp .85s var(--e) both;animation-delay:calc(var(--k)*65ms)}@keyframes gwwUp{from{clip-path:inset(100% 0 0 0 round 16px);transform:translateY(40px)}to{clip-path:inset(0 0 0 0 round 16px);transform:none}}
+.gww .wall[data-wait=true] .p{clip-path:inset(100% 0 0 0 round 16px)}.gww .wall[data-wait=false][data-run=true] .p{animation:gwwUp .85s var(--e) both;animation-delay:calc(var(--k)*65ms)}.gww .wall[data-swap=true] .p{animation:gwwIn .7s var(--e) both;animation-delay:calc(var(--k)*35ms)}@keyframes gwwIn{from{transform:translateY(36px)}to{transform:none}}@keyframes gwwUp{from{clip-path:inset(100% 0 0 0 round 16px);transform:translateY(40px)}to{clip-path:inset(0 0 0 0 round 16px);transform:none}}
 @container(max-width:700px){.gww .tabs{width:calc(100% + 20px);max-width:none;margin-right:-20px;border-radius:99px 0 0 99px}.gww .wall{--g:8px;--m:66cqw;flex-direction:column;height:auto}.gww .p,.gww .p[data-on=true]{width:100%}.gww .p{height:74px}.gww .p[data-on=true]{height:calc(66cqw + 158px)}.gww .pic{left:0;margin:0;width:100cqw;clip-path:inset(0 0 100% 0)}.gww .pic>*{width:min(calc(100cqw - 28px),calc((66cqw - 18px)*var(--r)))}
 .gww .side{left:0;right:0;top:0;bottom:auto;height:74px;transform:none;writing-mode:horizontal-tb;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 18px}.gww .side{white-space:normal}.gww .side>span{min-width:0;line-height:1.05;text-wrap:balance}.gww .side small{display:block;flex:none;max-width:38cqw;font-size:14px;line-height:1.2;letter-spacing:-.01em;text-align:right;white-space:normal;text-wrap:balance;opacity:.8}.gww .cap{left:0;margin:0;width:100cqw;height:158px;padding:0 18px;gap:16px}.gww .cap small{padding:6px 10px;font-size:13px}.gww .go{width:48px;height:48px}}
 @media(prefers-reduced-motion:reduce){.gww *{transition:none!important;animation:none!important}}`
@@ -38,7 +38,7 @@ const CSS = `${presets({ h4: ".gww .cap b,.gww .side", b4: ".gww .cap p" })}.gww
  */
 export default function GW_WorkWall({ projects = [], first = "Best of", max = 7, font, style }) {
     const list = projects || [], groups = [...(list.some((p) => p.best) ? [first] : []), ...new Set(list.map((p) => p.group).filter(Boolean))]
-    const [tab, setTab] = React.useState(groups[0]), [on, setOn] = React.useState(0), [wait, setWait] = React.useState(null), [near, setNear] = React.useState(false), [bar, setBar] = React.useState([5, 0]), [shape, setShape] = React.useState({})
+    const [tab, setTab] = React.useState(groups[0]), [on, setOn] = React.useState(0), [wait, setWait] = React.useState(null), [near, setNear] = React.useState(false), [bar, setBar] = React.useState([5, 0]), [shape, setShape] = React.useState({}), [swap, setSwap] = React.useState(false)
     const see = (k, e) => { const z = e && e.naturalWidth ? e.naturalWidth / e.naturalHeight : 0; if (z) setShape((o) => (Math.abs((o[k] || 0) - z) < 0.004 ? o : { ...o, [k]: z })) }
     const wall = React.useRef(null), tabs = React.useRef(null), was = React.useRef(0), now = groups.includes(tab) ? tab : groups[0]
     const show = (now === first ? list.filter((p) => p.best) : list.filter((p) => p.group === now)).slice(0, max), n = show.length
@@ -65,7 +65,7 @@ export default function GW_WorkWall({ projects = [], first = "Best of", max = 7,
             if (near && v.closest("[data-on=true]")) { v.muted = true; if (!v.src) v.src = v.dataset.film; const q = v.play(); q && q.catch(() => {}) } else v.pause()
         })
     }, [near, on, now])
-    const pick = (g, e) => { setTab(g); setOn(0); if (!still()) setWait(false); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: still() ? "auto" : "smooth" }) }
+    const pick = (g, e) => { if (g === now) return; setTab(g); setOn(0); if (!still()) setSwap(true); if (!still()) setWait(false); e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: still() ? "auto" : "smooth" }) }
     const lean = (e) => { if (e.pointerType !== "mouse") return; const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--x", ((e.clientX - r.left) / r.width - 0.5) * 2); e.currentTarget.style.setProperty("--y", ((e.clientY - r.top) / r.height - 0.5) * 2) }
     return (
         <div className="gww" style={{ ...style, width: "100%", ...(font && font.fontFamily ? { fontFamily: font.fontFamily } : {}) }}>
@@ -74,7 +74,7 @@ export default function GW_WorkWall({ projects = [], first = "Best of", max = 7,
                 <i style={{ transform: `translateX(${bar[0]}px)`, width: bar[1] }} />
                 {groups.map((g) => <button key={g} type="button" aria-pressed={g === now} onClick={(e) => pick(g, e)}>{g}</button>)}
             </div>
-            <div className="wall" ref={wall} key={now} data-wait={wait === true} data-run={wait === false} style={{ "--a": wide, "--c": thin }}>
+            <div className="wall" ref={wall} key={now} data-wait={wait === true} data-run={wait === false && !swap} data-swap={swap} style={{ "--a": wide, "--c": thin }}>
                 {show.map((p, i) => {
                     const pic = src(p.image)
                     return (
@@ -82,7 +82,7 @@ export default function GW_WorkWall({ projects = [], first = "Best of", max = 7,
                             aria-label={[p.name, p.kind, p.line].filter(Boolean).join(". ")} onPointerDown={() => { was.current = on }} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)} onPointerMove={lean} onFocus={() => setOn(i)}
                             onClick={(e) => { if (e.detail && was.current !== i) { e.preventDefault(); setOn(i); was.current = i } }}>
                             <span className="pic">
-                                {pic && <img src={at(pic, 1024)} srcSet={/framerusercontent/.test(pic) ? [1024, 2048].map((w) => at(pic, w) + " " + w + "w").join(", ") : undefined} sizes="(max-width:809px) 100vw, 62vw" alt="" loading="lazy" draggable={false} ref={(e) => see(p.name, e)} onLoad={(e) => see(p.name, e.currentTarget)} />}
+                                {pic && <img src={at(pic, 1024)} srcSet={/framerusercontent/.test(pic) ? [1024, 2048].map((w) => at(pic, w) + " " + w + "w").join(", ") : undefined} sizes="(max-width:809px) 100vw, 62vw" alt="" loading={swap ? "eager" : "lazy"} draggable={false} ref={(e) => see(p.name, e)} onLoad={(e) => see(p.name, e.currentTarget)} />}
                                 {p.film && <video key={p.film} data-film={p.film} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" style={{ opacity: 0 }} onPlaying={(e) => { e.currentTarget.style.opacity = 1 }} />}
                             </span>
                             <span className="side"><span>{p.name}</span><small>{p.kind}</small></span>
